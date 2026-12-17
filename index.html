@@ -778,6 +778,26 @@ details.fold.pulse{animation:foldPulse .62s ease}
  .p5dbg{transition:none}
 }
 </style>
+<style>
+/*P8TABS*/
+@keyframes p7inR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes p7inL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes p7pop{0%{transform:translateY(3px) scale(.88)}55%{transform:translateY(-4px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+#app.tabinR>*{animation:p7inR .46s cubic-bezier(.22,1,.36,1) both}
+#app.tabinL>*{animation:p7inL .46s cubic-bezier(.22,1,.36,1) both}
+#app.tabinR>*:nth-child(2),#app.tabinL>*:nth-child(2){animation-delay:.035s}
+#app.tabinR>*:nth-child(3),#app.tabinL>*:nth-child(3){animation-delay:.07s}
+#app.tabinR>*:nth-child(4),#app.tabinL>*:nth-child(4){animation-delay:.105s}
+#app.tabinR>*:nth-child(5),#app.tabinL>*:nth-child(5){animation-delay:.14s}
+#app.tabinR>*:nth-child(6),#app.tabinL>*:nth-child(6){animation-delay:.175s}
+#app.tabinR>*:nth-child(n+7),#app.tabinL>*:nth-child(n+7){animation-delay:.2s}
+nav button{transition:transform .34s cubic-bezier(.34,1.4,.64,1),color .28s,opacity .28s}
+nav button.tabpop{animation:p7pop .52s cubic-bezier(.34,1.5,.64,1)}
+@media (prefers-reduced-motion:reduce){
+ #app.tabinR>*,#app.tabinL>*{animation:none}
+ nav button.tabpop{animation:none}
+}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -802,7 +822,7 @@ Object.keys(RIRMAP).forEach(function(k){
   ins.unshift(RIRMAP[k]);
   H[k]=[m,ins,err];
 });
-var VIDS={"Barbell bench press": "JvOJdUtx6UQ", "Seated dumbbell shoulder press": "rO_iEImwHyo", "Incline dumbbell press": "gl8H4QLXKTo", "Cable lateral raise": "BGw_YA3KiHs", "Overhead rope triceps extension": "IaJWPqP-Bjo", "Cable triceps pushdown": "qHDrQglWgS4", "Weighted pull-up or lat pulldown": "5joIx-VL2XI", "Barbell row or chest-supported row": "T3N-TO4reLQ", "Seated cable row, neutral grip": "sP_4vybjVJs", "Face pull": "0Po47vvj9g4", "Incline dumbbell curl": "DCe8f6vMe9A", "Hammer curl": "BRVDS6HVR9Q", "Back squat": "my0tLDaWyDU", "Romanian deadlift": "_oyxCn2iSjU", "Leg press": "B6rGDcfyPto", "Seated or lying leg curl": "Orxowest56U", "Standing calf raise": "SVtg-1loH4c", "Hanging leg raise or ab wheel": "Pr1ieGZ5atk", "Standing overhead press, barbell or dumbbell": "wJlKUo2-P4o", "Incline barbell press": "SrqOu55lrYU", "Machine chest press or dumbbell fly": "SUdQ1roIWz0", "Dumbbell lateral raise": "n5dsI9qQXwY", "Parallel-bar dip or close-grip bench": "vi1-BOcj3cQ", "Overhead cable triceps extension": "u4sEGN7FlzQ", "Trap-bar or conventional deadlift": "VL5Ab0T07e4", "Neutral-grip lat pulldown": "E1FK9APxk54", "Chest-supported row, machine or T-bar": "yPis7nlbqdY", "Reverse pec-deck or rear-delt cable fly": "dC7jhEk-29A", "Preacher or cable curl": "7v7uldi1eLU", "Dumbbell shrug": "cJRVVxmytaM", "Hack squat or front squat": "4cxt_Tldugw", "Hip thrust or 45° back extension": "L1qG25DhAk4", "Walking lunge or Bulgarian split squat": "hPlKPjohFS0", "Leg extension": "ljO4jkwv8wQ", "Seated calf raise": "6O5hh1rBtx8", "Cable crunch": "QR3vANGukK8"};
+var VIDS={"Barbell bench press": "JvOJdUtx6UQ", "Seated dumbbell shoulder press": "k6tzKisR3NY", "Incline dumbbell press": "8fXfwG4ftaQ", "Cable lateral raise": "lMJUXEvcMkQ", "Overhead rope triceps extension": "9Ark9S11uXw", "Cable triceps pushdown": "1FjkhpZsaxc", "Weighted pull-up or lat pulldown": "XtwelwPhcaw", "Barbell row or chest-supported row": "phVtqawIgbk", "Seated cable row, neutral grip": "8QuMq1GMMng", "Face pull": "IeOqdw9WI90", "Incline dumbbell curl": "uCUaRFlA9vE", "Hammer curl": "lmIo_gVE8T4", "Back squat": "dW3zj79xfrc", "Romanian deadlift": "vnEANU7BqqY", "Leg press": "EotSw18oR9w", "Seated or lying leg curl": "_lgE0gPvbik", "Standing calf raise": "wxwY7GXxL4k", "Hanging leg raise or ab wheel": "2n4UqRIJyk4", "Standing overhead press, barbell or dumbbell": "zoN5EH50Dro", "Incline barbell press": "98HWfiRonkE", "Machine chest press or dumbbell fly": "Qu7-ceCvq7w", "Dumbbell lateral raise": "Kl3LEzQ5Zqs", "Parallel-bar dip or close-grip bench": "133lrcsQKC8", "Overhead cable triceps extension": "9Ark9S11uXw", "Trap-bar or conventional deadlift": "VL5Ab0T07e4", "Neutral-grip lat pulldown": "E1FK9APxk54", "Chest-supported row, machine or T-bar": "yPis7nlbqdY", "Reverse pec-deck or rear-delt cable fly": "-TKqxK7-ehc", "Preacher or cable curl": "7v7uldi1eLU", "Dumbbell shrug": "rFsSeClGnNA", "Hack squat or front squat": "_qv0m3tPd3s", "Hip thrust or 45° back extension": "_i6qpcI1Nw4", "Walking lunge or Bulgarian split squat": "or1frhkjBDc", "Leg extension": "uM86QE59Tgc", "Seated calf raise": "ar8nav0jGoE", "Cable crunch": "dkGwcfo9zto"};
 (function(){var o=ytu;ytu=function(n){var v=VIDS[n];return v?('https://www.youtube.com/watch?v='+v):o(n);};})();
 var D=[{"k": "mon", "t": "MON", "s": "Leg", "h": "Heavy Legs", "c": "LEG", "sub": "The hardest day of the week. Keep the squats two reps short of failure and the rest long.", "run": "After lifting: 30-45 min easy bike or incline walk.", "ex": [["Back squat", "4 x 5-8", "3 min"], ["Romanian deadlift", "3 x 8-10", "2-3 min"], ["Leg press", "3 x 10-12", "2 min"], ["Seated or lying leg curl", "4 x 10-15", "90 s"], ["Standing calf raise", "4 x 8-12", "60-90 s"], ["Hanging leg raise or ab wheel", "3 x 10-15", "60 s"]], "tip": "The hardest day of the week. Keep the squats two reps short of failure and the rest long. Stop 2 reps short of failure on the heavy sets, 1 RIR on machines and cables."},
 {"k": "tue", "t": "TUE", "s": "Push", "h": "Heavy Push", "c": "PUSH", "sub": "Press heavy while you are fresh. Rest 3 minutes between the bench sets.", "run": "After lifting: 30-45 min easy bike or incline walk.", "ex": [["Barbell bench press", "4 x 5-8", "3 min"], ["Seated dumbbell shoulder press", "3 x 8-12", "2 min"], ["Incline dumbbell press", "3 x 8-12", "2 min"], ["Cable lateral raise", "3 x 12-15", "60-90 s"], ["Overhead rope triceps extension", "3 x 10-15", "90 s"], ["Cable triceps pushdown", "2 x 12-15", "60 s"]], "tip": "Press heavy while you are fresh. Rest 3 minutes between the bench sets. Stop 2 reps short of failure on the heavy sets, 1 RIR on machines and cables."},
@@ -1923,6 +1943,39 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     open_(i,card);
   },true);
   document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") shut(); });
+})();
+</script>
+<script>
+/*P8TABS*/
+(function(){
+  var ORDER=['home','work','hist','set'], last=null, dir='R';
+  function G(e){ try{ return (0,eval)(e); }catch(x){ return null; } }
+  var app=document.getElementById('app');
+  if(!app) return;
+  function paint(){
+    app.classList.remove('tabinR','tabinL');
+    void app.offsetWidth;
+    app.classList.add(dir==='R'?'tabinR':'tabinL');
+    setTimeout(function(){ app.classList.remove('tabinR','tabinL'); },540);
+    var nb=document.querySelector('nav button.on')||document.querySelector('nav button[aria-current]');
+    if(nb){ nb.classList.remove('tabpop'); void nb.offsetWidth; nb.classList.add('tabpop');
+      setTimeout(function(){ nb.classList.remove('tabpop'); },560); }
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('nav [data-act=goto]'):null;
+    if(!b) return;
+    var nt=b.getAttribute('data-t'), oi=ORDER.indexOf(last), ni=ORDER.indexOf(nt);
+    if(oi>-1&&ni>-1&&ni!==oi) dir=ni>oi?'R':'L';
+    last=nt;
+    setTimeout(paint,0);
+    setTimeout(paint,60);
+  },true);
+  new MutationObserver(function(){
+    var t=G('tab');
+    if(t===last) return;
+    last=t;
+    requestAnimationFrame(paint);
+  }).observe(app,{childList:true});
 })();
 </script>
 </body>
