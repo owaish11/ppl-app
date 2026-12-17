@@ -699,6 +699,35 @@ details.fold>.card{border:0;border-top:1px solid var(--ln);border-radius:0;margi
 .daynav{flex:none;width:30px;height:30px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center}
 .daynav:active{background:#ffffff12}
 </style>
+
+<style>
+/*P5MOTION*/
+html{scroll-behavior:smooth}
+.deck{scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:8px 6% 12px;gap:10px}
+.deck .dcard{flex:0 0 88%}
+.deck .dcard{will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden;transition:box-shadow .4s cubic-bezier(.22,1,.36,1)}
+.deck .dcard.snapped{box-shadow:0 20px 46px -12px rgba(0,0,0,.72)}
+.dcard .dmain,.dcard .dacts{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1)}
+@keyframes swapIn{from{opacity:0;transform:translateY(12px) scale(.986)}to{opacity:1;transform:none}}
+#app.swap .hero{animation:swapIn .44s cubic-bezier(.22,1,.36,1) both}
+#app.swap .deck{animation:swapIn .52s cubic-bezier(.22,1,.36,1) both}
+#app.swap .jumplist{animation:swapIn .58s cubic-bezier(.22,1,.36,1) both}
+details.fold{transition:background .3s ease,border-color .3s ease}
+details.fold[open]{border-color:rgba(198,246,54,.34);background:rgba(198,246,54,.045)}
+details.fold[open]>summary .fdi{color:var(--ac)}
+details.fold[open]>.card{animation:foldIn .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes foldIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+details.fold.pulse{animation:foldPulse .62s ease}
+@keyframes foldPulse{0%{box-shadow:0 0 0 0 rgba(198,246,54,.34)}70%{box-shadow:0 0 0 16px rgba(198,246,54,0)}100%{box-shadow:0 0 0 0 rgba(198,246,54,0)}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none}
+ #app.swap .hero,#app.swap .deck,#app.swap .jumplist,details.fold[open]>.card,details.fold.pulse{animation:none}
+ .deck .dcard{will-change:auto}
+}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -1518,6 +1547,156 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
   new MutationObserver(function(){enhance();}).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener('load',enhance);
   setTimeout(enhance,300); setTimeout(enhance,1200);
+})();
+</script>
+
+<script>
+/*P5MOTION*/
+(function(){
+  var reduce=false;
+  try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+
+  /* 1. Warm-up / Stretching tabs open their accordion, then scroll to it */
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-j]'):null;
+    if(!t)return;
+    var j=t.getAttribute('data-j');
+    if(j!=='secwu'&&j!=='seccd')return;
+    var d=document.querySelector(j==='secwu'?'details.fold.wu':'details.fold.cd');
+    if(!d)return;
+    ev.preventDefault(); ev.stopPropagation();
+    if(!d.open) d.open=true;
+    d.classList.remove('pulse'); void d.offsetWidth; d.classList.add('pulse');
+    requestAnimationFrame(function(){
+      var y=d.getBoundingClientRect().top+window.pageYOffset-78;
+      try{window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});}catch(e){window.scrollTo(0,Math.max(0,y));}
+    });
+    try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+  },true);
+
+  /* 2. Deck: live scale / opacity / shadow by distance from centre (native snap does the settling) */
+  var raf=0;
+  function deckFX(){
+    raf=0;
+    if(reduce)return;
+    var d=document.getElementById('deck'); if(!d)return;
+    var r=d.getBoundingClientRect(), mid=r.left+r.width/2, cards=d.children, any=false;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(!c.getBoundingClientRect)continue;
+      var cr=c.getBoundingClientRect();
+      if(!cr.width)continue;
+      var cc=cr.left+cr.width/2;
+      var dist=Math.min(1,Math.abs(cc-mid)/(r.width*0.5));
+      var e=dist*dist*(3-2*dist);
+      c.style.transform='scale('+(1-0.06*e).toFixed(4)+')';
+      c.style.opacity=(1-0.58*e).toFixed(3);
+      if(dist<0.14){c.classList.add('snapped');any=true;}else{c.classList.remove('snapped');}
+    }
+  }
+  function queueFX(){ if(!raf) raf=requestAnimationFrame(deckFX); }
+  document.addEventListener('scroll',function(ev){
+    var t=ev.target;
+    if(t&&t.id==='deck') queueFX();
+  },true);
+  window.addEventListener('resize',queueFX,{passive:true});
+
+  /* 3. Scroll reveal */
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){
+        if(es[i].isIntersecting){es[i].target.classList.add('in');io.unobserve(es[i].target);}
+      }
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+  }
+  var SEL='.hero,h3,.card,.fold,.deck,.jumplist,.dtabs,.days';
+  function reveal(){
+    var v=document.getElementById('app'); if(!v)return;
+    var kids=v.children,n=0;
+    for(var i=0;i<kids.length;i++){
+      var k=kids[i];
+      if(k.classList.contains('rv')||k.classList.contains('in'))continue;
+      if(!k.matches||!k.matches(SEL))continue;
+      k.classList.add('rv');
+      k.style.transitionDelay=Math.min(200,n*45)+'ms';
+      n++;
+      if(io)io.observe(k); else k.classList.add('in');
+    }
+    setTimeout(function(){
+      var a=v.querySelectorAll('.rv:not(.in)');
+      for(var j=0;j<a.length;j++){
+        if(a[j].getBoundingClientRect().top<window.innerHeight*1.15)a[j].classList.add('in');
+      }
+    },520);
+  }
+
+  /* 4. Day change: hero + deck animate in */
+  var lastKey=null;
+  function dayFX(){
+    try{
+      var k=(typeof selDay!=='undefined')?selDay:null;
+      if(k===null)return;
+      if(lastKey!==null&&k!==lastKey&&!reduce){
+        var v=document.getElementById('app');
+        if(v){v.classList.remove('swap');void v.offsetWidth;v.classList.add('swap');
+          setTimeout(function(){v.classList.remove('swap');},620);}
+      }
+      lastKey=k;
+    }catch(e){}
+  }
+
+
+  /* 5. Magnetic card snap: a deliberate swipe lands on the next / previous card */
+  function cardGeom(d){
+    var cards=d.children,a=[],mid=d.scrollLeft+d.clientWidth/2,i,pos;
+    for(i=0;i<cards.length;i++){
+      var cr=cards[i].getBoundingClientRect();
+      pos=cr.left-d.getBoundingClientRect().left+d.scrollLeft;
+      a.push({el:cards[i],pos:pos,w:cr.width,dist:Math.abs(pos+cr.width/2-mid)});
+    }
+    return a;
+  }
+  function snapToCard(d,idx){
+    var g=cardGeom(d); if(!g.length)return;
+    idx=Math.max(0,Math.min(g.length-1,idx));
+    var it=g[idx];
+    var left=Math.max(0,it.pos-(d.clientWidth-it.w)/2);
+    try{d.scrollTo({left:left,behavior:reduce?'auto':'smooth'});}catch(e){d.scrollLeft=left;}
+  }
+  function nearestCard(d){
+    var g=cardGeom(d),bi=0,bd=1e9;
+    for(var i=0;i<g.length;i++){if(g[i].dist<bd){bd=g[i].dist;bi=i;}}
+    return bi;
+  }
+  (function(){
+    var sx=0,st=0,on=false;
+    document.addEventListener('touchstart',function(ev){
+      var d=ev.target.closest?ev.target.closest('.deck'):null;
+      if(!d||!ev.touches||ev.touches.length!==1)return;
+      on=true;sx=ev.touches[0].clientX;st=Date.now();
+    },{passive:true,capture:true});
+    document.addEventListener('touchend',function(ev){
+      if(!on)return;on=false;
+      var d=document.querySelector('.deck');if(!d)return;
+      var g=cardGeom(d);if(!g.length)return;
+      var cw=g[0].w||1;
+      var ex=(ev.changedTouches&&ev.changedTouches[0])?ev.changedTouches[0].clientX:sx;
+      var dx=ex-sx, dt=Math.max(1,Date.now()-st);
+      var fast=Math.abs(dx)/dt>0.35;
+      setTimeout(function(){
+        var i=nearestCard(d);
+        if(Math.abs(dx)>cw*0.16||fast){i+=(dx<0?1:-1);}
+        snapToCard(d,i);
+      },210);
+    },{passive:true,capture:true});
+  })();
+
+  function all(){queueFX();reveal();dayFX();}
+  new MutationObserver(all).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('load',all);
+  setTimeout(all,300); setTimeout(all,1100);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)all();});
 })();
 </script>
 </body>
