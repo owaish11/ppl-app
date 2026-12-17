@@ -2129,23 +2129,28 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     wrap.addEventListener('pointercancel',end);
   }
 
+  function attach(deck){
+    deck.parentNode.insertBefore(wrap,deck);
+    wrap.parentNode.insertBefore(wrap.__cap,wrap.nextSibling);
+    wrap.parentNode.insertBefore(wrap.__hint,wrap.__cap.nextSibling);
+  }
   function mount(){
     var deck=document.getElementById('deck');
     if(!deck){ if(wrap) wrap.style.display='none'; return; }
     var sd=G('selDay');
+    if(wrap && !document.body.contains(wrap)){ wrap=null; stage=null; cards=[]; day=null; on=false; }
     if(!wrap){
       build();
       if(!cards.length) return;
-      deck.parentNode.insertBefore(wrap,deck);
-      wrap.parentNode.insertBefore(wrap.__cap,wrap.nextSibling);
-      wrap.parentNode.insertBefore(wrap.__hint,wrap.__cap.nextSibling);
-      deck.style.setProperty('display','none','important');
+      attach(deck);
       bind();
       day=sd;
-      return;
+    } else {
+      if(!wrap.__cap||!document.body.contains(wrap.__cap)){ attach(deck); }
+      wrap.style.display='';
+      if(sd!==day){ day=sd; build(); }
     }
-    wrap.style.display='';
-    if(sd!==day){ day=sd; build(); }
+    deck.style.setProperty('display','none','important');
   }
 
   document.addEventListener('click',function(ev){
