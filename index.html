@@ -826,6 +826,28 @@ nav button.tabpop{animation:p7pop .52s cubic-bezier(.34,1.5,.64,1)}
 .p7arw:active{transform:scale(.9);background:rgba(198,246,54,.18)}
 @media (prefers-reduced-motion:reduce){ .p7rc{transition:none!important} }
 </style>
+<style>
+/*P9D2*/
+.p5dburst{position:absolute;right:-150px;top:-180px;width:430px;height:430px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(198,246,54,.55),rgba(198,246,54,.16) 42%,rgba(198,246,54,0) 68%);filter:blur(2px)}
+.p5d.on .p5dburst{animation:p9burst .82s cubic-bezier(.16,1,.3,1) both}
+@keyframes p9burst{0%{opacity:0;transform:scale(.28)}55%{opacity:.95;transform:scale(1.16)}100%{opacity:.5;transform:scale(1)}}
+.p5d.on .p5dart{animation:p9art .86s cubic-bezier(.16,1,.3,1) both}
+@keyframes p9art{0%{opacity:0;transform:scale(1.26)}100%{opacity:.62;transform:scale(1.06)}}
+.p5dtitle.p9split{animation:none!important}
+.p9w{display:inline-block;white-space:nowrap}
+.p9l{display:inline-block;will-change:transform,opacity,filter}
+.p5d.on .p9l{animation:p9l .54s cubic-bezier(.2,.9,.24,1) both}
+@keyframes p9l{0%{opacity:0;transform:translateY(17px) rotate(1.6deg);filter:blur(7px)}62%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.p5dbg{transition:opacity .46s ease,-webkit-backdrop-filter .6s ease,backdrop-filter .6s ease;
+ -webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px)}
+.p5d.on .p5dbg{opacity:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media (prefers-reduced-motion:reduce){
+ .p5d.on .p5dburst,.p5d.on .p5dart,.p5d.on .p9l{animation:none}
+ .p5dbg{transition:none}
+ .p5dburst{display:none}
+}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -1803,7 +1825,7 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
 (function(){
   var reduce=false;
   try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  var el=null,curIdx=-1,curName="",deckMove=0,suppress=false;
+  var el=null,curIdx=-1,curName="",deckMove=0,suppress=false,curCard=null;
 
   function G(expr){ try{ return (0,eval)(expr); }catch(e){ return null; } }
   function esc2(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1813,7 +1835,7 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     el=document.createElement("div");
     el.className="p5d"; el.id="p5d";
     el.innerHTML='<div class="p5dbg"></div><div class="p5dwrap"><div class="p5dpanel">'
-      +'<div class="p5dhero"><div class="p5dart"></div><div class="p5dscrim"></div><div class="p5dglow"></div><div class="p5dkick"></div><h1 class="p5dtitle"></h1><div class="p5dmeta"></div></div>'
+      +'<div class="p5dhero"><div class="p5dart"></div><div class="p5dscrim"></div><div class="p5dburst"></div><div class="p5dglow"></div><div class="p5dkick"></div><h1 class="p5dtitle"></h1><div class="p5dmeta"></div></div>'
       +'<div class="p5dbody"><div class="p5dtags"></div><div class="p5dstats"></div><div class="p5dvid"></div>'
       +'<h3 class="p5dh3">How to do it</h3><ol class="p5dcues"></ol>'
       +'<div class="p5dacts"><button class="btn w p5dlog">Log sets</button><button class="btn g p5dshut">Close</button></div></div>'
@@ -1861,13 +1883,24 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     var planFn=G("plan"), sd=G("selDay");
     var P=planFn?planFn(sd):[];
     var it=P[i]; if(!it) return;
-    curIdx=i; curName=it.n;
+    curIdx=i; curName=it.n; curCard=card||null;
     var nm=it.n;
     var H=G("H")||{}, x=H[nm]||["",[],""];
     var musFn=G("mus"), ms=musFn?musFn(nm):[];
     var MN=G("MN")||{}, mcolK=G("mcolK"), catOf=G("catOf"), tgtFn=G("tgt");
     el.querySelector(".p5dkick").textContent=String(catOf?catOf(nm):"").toUpperCase();
-    el.querySelector(".p5dtitle").textContent=nm;
+    var h1=el.querySelector(".p5dtitle");
+    h1.classList.remove("p9split");
+    var ws=String(nm).split(/\s+/), wi=0, hh="";
+    for(var qw=0;qw<ws.length;qw++){
+      var wd=ws[qw], inl="";
+      for(var zw=0;zw<wd.length;zw++){
+        var dly=Math.min(430,wi*15); wi++;
+        inl+='<span class="p9l" style="animation-delay:'+dly+'ms">'+esc2(wd.charAt(zw))+'</span>';
+      }
+      hh+='<span class="p9w">'+inl+'</span>'+(qw<ws.length-1?" ":"");
+    }
+    h1.innerHTML=hh; h1.classList.add("p9split");
     var tg=""; try{ tg=tgtFn?tgtFn(it):""; }catch(e){}
     el.querySelector(".p5dmeta").textContent=tg+(it.rest?" \u00b7 rest "+it.rest+"s":"");
     var tags="";
@@ -1905,11 +1938,11 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
       var dx=(r.left+r.width/2)-(pr.left+pr.width/2);
       var dy=(r.top+r.height/2)-(pr.top+pr.height/2);
       panel.style.transition="none";
-      panel.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px) scale("+sc.toFixed(3)+")";
-      panel.style.opacity="0.45";
+      panel.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px) rotate(2.6deg) scale("+(sc*0.93).toFixed(3)+")";
+      panel.style.opacity="0.32";
       requestAnimationFrame(function(){requestAnimationFrame(function(){
-        panel.style.transition="transform .56s cubic-bezier(.22,1,.36,1),opacity .38s ease";
-        panel.style.transform="translate(0,0) scale(1)";
+        panel.style.transition="transform .62s cubic-bezier(.16,1,.3,1),opacity .4s ease";
+        panel.style.transform="translate(0,0) rotate(0deg) scale(1)";
         panel.style.opacity="1";
       });});
     } else {
@@ -1923,21 +1956,22 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     if(!el||!el.classList.contains("on")) return;
     var panel=el.querySelector(".p5dpanel");
     el.querySelector(".p5dvid").innerHTML="";
-    var card=null;
+    var card=curCard;
     try{ var dm=document.querySelector('.dcard .dmain[data-i="'+curIdx+'"]'); if(dm) card=dm.closest(".dcard"); }catch(e){}
+    if(card&&!document.body.contains(card)) card=null;
     if(!reduce&&!instant&&card&&panel){
       var r=card.getBoundingClientRect(),pr=panel.getBoundingClientRect();
       if(r.width>4&&pr.width>4){
         var sc=Math.max(0.2,Math.min(1,r.width/pr.width));
         var dx=(r.left+r.width/2)-(pr.left+pr.width/2);
         var dy=(r.top+r.height/2)-(pr.top+pr.height/2);
-        panel.style.transition="transform .42s cubic-bezier(.4,0,.2,1),opacity .32s ease";
-        panel.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px) scale("+sc.toFixed(3)+")";
+        panel.style.transition="transform .46s cubic-bezier(.4,0,.2,1),opacity .34s ease";
+        panel.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px) rotate(-2deg) scale("+sc.toFixed(3)+")";
         panel.style.opacity="0";
         setTimeout(function(){
           el.classList.remove("on");
           panel.style.transition="none"; panel.style.transform=""; panel.style.opacity="";
-        },430);
+        },470);
         document.body.style.overflow="";
         return;
       }
@@ -2067,6 +2101,7 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     return d*STEP;
   }
   function place(delta,animate){
+    var bestI=0,bestAb=1e9;
     for(var i=0;i<cards.length;i++){
       var c=cards[i], a=angle(i)+delta, ab=Math.abs(a);
       var sc=Math.max(0.66,1-ab/430);
@@ -2079,8 +2114,9 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
       c.style.opacity=op.toFixed(2);
       c.style.zIndex=String(200-Math.round(ab));
       c.style.pointerEvents=ab>100?'none':'auto';
-      c.classList.toggle('act',ab<12);
+      if(ab<bestAb){ bestAb=ab; bestI=i; }
     }
+    for(var bi=0;bi<cards.length;bi++) cards[bi].classList.toggle('act',bi===bestI);
   }
   function sync(){
     if(!wrap||!wrap.__cap||!cards.length) return;
@@ -2107,12 +2143,12 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     wrap.addEventListener('pointermove',function(ev){
       if(!on) return;
       var dx=ev.clientX-x0; moved=Math.max(moved,Math.abs(dx));
-      place(-dx*0.24,false);
+      place(dx*0.24,false);
     });
     function end(ev){
       if(!on) return; on=false;
       var dx=ev.clientX-x0, dt=Math.max(1,Date.now()-t0), v=Math.abs(dx)/dt;
-      var k=Math.round(dx*0.24/STEP);
+      var k=Math.round(-dx*0.24/STEP);
       if(!k && (Math.abs(dx)>40 || (v>0.4&&Math.abs(dx)>14))) k=(dx>0?-1:1);
       if(k) act=((act+k)%cards.length+cards.length)%cards.length;
       place(0,true); sync();
