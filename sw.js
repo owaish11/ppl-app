@@ -1,4 +1,4 @@
-const CACHE = 'ppl-v4';
+const CACHE = 'ppl-v5';
 const ASSETS = [
   './',
   './index.html',
