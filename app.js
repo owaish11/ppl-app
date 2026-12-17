@@ -293,7 +293,7 @@ function renderTrain() {
 
   html += '<header class="top"><div>' +
     '<p class="eyebrow">Push · Pull · Legs</p>' +
-    '<h1 class="display">Six days</h1>' +
+    '<h1 class="display">Six <em>days</em></h1>' +
     '<p class="sub">' + esc(PLAN.plan.sessionMinutes) + ' min · ' + PLAN.days.length + ' lifting days</p>' +
   '</div></header>';
 
@@ -301,10 +301,12 @@ function renderTrain() {
     const p = dayProgress(today);
     const pct = p.total ? p.done / p.total : 0;
     const started = p.done > 0;
-    html += '<section class="hero"><div class="hero-in">' +
+    const parts = today.title.split(', ');
+    const dayHTML = parts.length > 1 ? esc(parts[0]) + ', <em>' + esc(parts.slice(1).join(', ')) + '</em>' : esc(today.title);
+    html += '<section class="hero"><div class="hero-in"><span class="orb"></span>' +
       '<div class="body">' +
         '<div class="lbl">Today · ' + WEEK_LABELS[ti] + '</div>' +
-        '<div class="day">' + esc(today.title) + '</div>' +
+        '<div class="day">' + dayHTML + '</div>' +
         '<div class="meta">' + today.exercises.length + ' exercises · ' + p.total + ' sets' +
           (p.done ? ' · ' + p.done + ' ticked' : '') + '</div>' +
         '<a class="go" href="#/day/' + today.id + '">' + (isDayDone(today) ? 'Done · open' : started ? 'Continue' : 'Start session') + ICON.chev + '</a>' +
@@ -312,7 +314,7 @@ function renderTrain() {
       ring(pct, 78, 6, started ? p.done + '<small>/' + p.total + '</small>' : null) +
     '</div></section>';
   } else {
-    html += '<section class="hero"><div class="hero-in"><div class="body">' +
+    html += '<section class="hero"><div class="hero-in"><span class="orb"></span><div class="body">' +
       '<div class="lbl">Today · Sunday</div>' +
       '<div class="day">Rest</div>' +
       '<div class="meta">' + esc(PLAN.week[6].detail) + '</div>' +
@@ -383,10 +385,12 @@ function renderSession(day) {
       (machine ? '<div class="adjust">Adjusted for fat loss · the plan had ' + esc(ex.repRange) + ' reps at ' + esc(ex.rir) + ' RIR</div>' : '') +
       videoRow(ex) +
       (ex.cue ? '<div class="cue"><b>Form</b>' + esc(ex.cue) + '</div>' : '') +
+      (prev ? '<div class="guide"><div class="gl"><span class="k">Last time</span><b>' + prev.w + ' kg</b><span class="w">' + esc(prev.when) + '</span></div>' +
+        '<p>Match it, then add a rep. Same weight across sets.</p></div>' : '') +
       '<div class="wrow">' +
         '<label class="win"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="Weight" ' +
           'aria-label="Weight in kg for ' + esc(ex.name) + '" data-w="' + esc(ex.name) + '" value="' + (logged ? logged.w : '') + '"><span class="unit">KG</span></label>' +
-        (prev ? '<div class="last"><b>' + prev.w + ' kg</b><span>' + esc(prev.when) + '</span></div>' : '<div class="last none">no log yet</div>') +
+        (prev ? '' : '<div class="last none">first time</div>') +
       '</div>' +
       '<div class="sets">' +
         sets.map((on, i) =>
@@ -438,11 +442,11 @@ function renderWeek() {
   let html = GRAD_DEF +
     '<header class="top"><div>' +
       '<p class="eyebrow">' + fmt(wk) + ' – ' + fmt(end) + '</p>' +
-      '<h1 class="display">Week</h1>' +
+      '<h1 class="display">This <em>week</em></h1>' +
       '<p class="sub">' + setsDone + ' of ' + setsTotal + ' sets ticked</p>' +
     '</div></header>' +
 
-    '<section class="hero"><div class="hero-in">' +
+    '<section class="hero"><div class="hero-in"><span class="orb"></span>' +
       '<div class="body">' +
         '<div class="lbl">This week</div>' +
         '<div class="day">' + doneCount + ' of 6 done</div>' +
@@ -480,8 +484,8 @@ function renderNotes() {
 
   return GRAD_DEF +
   '<header class="top"><div>' +
-    '<p class="eyebrow">Why it is written this way</p>' +
-    '<h1 class="display">Notes</h1>' +
+    '<p class="eyebrow">How this plan is built</p>' +
+    '<h1 class="display">The <em>why</em></h1>' +
     '<p class="sub">Goal: fat loss alongside muscle</p>' +
   '</div></header>' +
 
@@ -620,10 +624,7 @@ document.addEventListener('change', function (e) {
   logWeight(name, v);
   const prev = lastSessionWeight(name);
   const box = inp.closest('.wrow').querySelector('.last');
-  if (box) {
-    if (prev) { box.className = 'last'; box.innerHTML = '<b>' + prev.w + ' kg</b><span>' + esc(prev.when) + '</span>'; }
-    else { box.className = 'last none'; box.textContent = 'no log yet'; }
-  }
+  if (box) { box.className = 'last none'; box.textContent = 'saved'; }
   toast('Logged ' + Number(v) + ' kg');
   buzz(14);
 });
