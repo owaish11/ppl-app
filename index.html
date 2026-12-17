@@ -932,6 +932,55 @@ html[data-theme=dark] #timer button{background:rgba(255,255,255,.12);color:#fff}
  .p10pips i.f,.p10flash,#timer.p10live{animation:none}
  .btn,.card,.dcard,.day,.p7arw,.ck,.li{transition:none}
 }
+
+/*P20POLISH*/
+button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html[data-theme=dark]{
+ --agrad:linear-gradient(135deg,color-mix(in srgb,var(--ac,#c6f432) 58%,#fff) 0%,var(--ac,#c6f432) 44%,color-mix(in srgb,var(--ac2,#a9e02b) 88%,#000) 100%);
+ --p20hi:inset 0 1px 0 rgba(255,255,255,.10);
+ --p20noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.055'/></svg>")}
+/* primary buttons: molten gradient + inner light + press */
+html[data-theme=dark] .btn{background:var(--agrad);color:#0a0d06;font-weight:800;letter-spacing:-.012em;
+ box-shadow:0 18px 34px -18px color-mix(in srgb,var(--ac,#c6f432) 72%,transparent),var(--p20hi),inset 0 -1px 0 rgba(0,0,0,.22);
+ transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .18s ease}
+html[data-theme=dark] .btn:active{transform:scale(.968);filter:brightness(1.07)}
+html[data-theme=dark] .btn.g{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:rgba(255,255,255,.9);
+ border:1px solid rgba(255,255,255,.11);box-shadow:var(--p20hi)}
+html[data-theme=dark] .btn.w{min-height:54px;border-radius:17px}
+/* cards: grain + inner highlight */
+html[data-theme=dark] .card{background-image:var(--p20noise),linear-gradient(180deg,rgba(255,255,255,.058),rgba(255,255,255,.014));
+ background-blend-mode:soft-light,normal;box-shadow:0 24px 52px -32px rgba(0,0,0,.96),var(--p20hi);margin-bottom:16px}
+html[data-theme=dark] .card.flat{background-image:var(--p20noise),linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.01))}
+/* hero: bigger, bolder, gradient-lit headline */
+html[data-theme=dark] .hero{border-radius:26px;padding:24px 22px 22px;
+ background-image:var(--p20noise),radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac,#c6f432) 14%,transparent),transparent 62%),linear-gradient(168deg,rgba(255,255,255,.075),rgba(255,255,255,.014) 60%)}
+html[data-theme=dark] .hero h1{font-size:clamp(33px,9.4vw,43px);line-height:1.03;letter-spacing:-.034em;font-weight:800;
+ background:linear-gradient(178deg,#fff 34%,color-mix(in srgb,var(--ac,#c6f432) 62%,#fff) 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;margin:8px 0 6px}
+/* section labels: hairline rule to the right */
+html[data-theme=dark] h3:not(.p5dh3){margin:28px 0 11px;font-size:10.5px}
+html[data-theme=dark] h3:not(.p5dh3):after{content:"";flex:1;height:1px;min-width:14px;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--ac,#c6f432) 30%,transparent),transparent)}
+/* stepper: glass keys with a real press */
+html[data-theme=dark] .stp button{border:1px solid rgba(255,255,255,.13);
+ background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+ box-shadow:var(--p20hi),0 6px 14px -10px rgba(0,0,0,.9);transition:transform .1s ease,background .16s ease,border-color .16s ease}
+html[data-theme=dark] .stp button:active{transform:scale(.9);
+ background:color-mix(in srgb,var(--ac,#c6f432) 26%,rgba(255,255,255,.07));border-color:color-mix(in srgb,var(--ac,#c6f432) 45%,transparent)}
+html[data-theme=dark] .ck:active,html[data-theme=dark] .no:active,html[data-theme=dark] .x:active{transform:scale(.9)}
+/* icon system: one stroke language */
+nav svg,.btn svg,h3 svg{stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+/* section enter motion (tab switches only) */
+#app.enter .card,#app.enter .hero{animation:p20up .44s cubic-bezier(.22,1,.36,1) both}
+@keyframes p20up{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+/* target card: keep the prescription on one line */
+html[data-theme=dark] .tgt b{font-size:14px;letter-spacing:-.015em;line-height:1.25}
+html[data-theme=dark] .tgt>div{min-width:0}
+/* breathing room */
+.pg{padding-top:22px}
+html[data-theme=dark] .pg>.row{margin-top:2px}
+@media (prefers-reduced-motion:reduce){#app.enter .card,#app.enter .hero{animation:none}
+ html[data-theme=dark] .btn:active,html[data-theme=dark] .stp button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -1544,7 +1593,7 @@ document.addEventListener("click",function(ev){
   else if(a==="rest")startRest(+t.dataset.s);else if(a==="tstop"){hideT()}else if(a==="tadd"){TM.end+=3e4;tickT()}
   else if(a==="step"){L=mat(n);var s0=L.ex[n][i];if(!s0)return;var f0=t.dataset.fld,d0=+t.dataset.d,cur=num(s0[f0]),pv0=prevSessions(n,selDate()),base=cur;
     if(!(cur>0)&&d0>0){var ps0=pv0.length?wsets(S.logs[pv0[0]].ex[n]):[];var pr0=ps0.length?num((ps0[Math.min(i,ps0.length-1)]||{})[f0]):0;if(pr0>0)base=pr0-d0*(f0==="w"?wstep(n):1)}
-    var nv=Math.max(0,Math.round((base+d0*(f0==="w"?wstep(n):1))*100)/100);s0[f0]=String(nv);if(f0==="r"&&!(nv>0))s0.done=false;save();render(true)}
+    var nv=Math.max(0,Math.round((base+d0*(f0==="w"?wstep(n):1))*100)/100);s0[f0]=String(nv);var inpE=t.parentNode?t.parentNode.querySelector("input"):null;if(inpE)inpE.value=String(nv);if(f0==="r"&&!(nv>0)&&s0.done){s0.done=false;var rw=t.closest?t.closest(".sr"):null;if(rw){rw.classList.remove("dn");var ck9=rw.querySelector(".ck");if(ck9)ck9.classList.remove("on")}}save();}
   else if(a==="fillprev"){L=mat(n);var pv1=prevSessions(n,selDate());if(!pv1.length){toast("No earlier sets yet.");return}var ps1=wsets(S.logs[pv1[0]].ex[n]),k1=0,nf=0;
     L.ex[n].forEach(function(q){if(isW(q)||q.done)return;var src=ps1[Math.min(k1,ps1.length-1)];k1++;if(!src)return;if(q.w===""&&src.w!==""){q.w=String(src.w);nf++}if(q.r===""&&src.r!==""){q.r=String(src.r);nf++}});
     save();render(true);toast(nf?"Filled from last time. Check the numbers, then tick each set.":"Nothing to fill. Boxes already have numbers.")}
