@@ -695,6 +695,12 @@ details.fold>.card{border:0;border-top:1px solid var(--ln);border-radius:0;margi
 .jrow .jn{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#ffffff0d;color:var(--mut);font-size:11px;font-weight:800}
 .jrow .jb{flex:1;min-width:0;font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jrow .jt{flex:none;font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.jrow.jdone{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 9%,transparent),transparent 58%);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}
+.jrow.jdone .jn{background:color-mix(in srgb,var(--ac) 17%,transparent);color:var(--ac)}
+.jrow.jdone .jb{opacity:.66}
+.jrow.jdone .jt{color:color-mix(in srgb,var(--ac) 46%,var(--mut))}
+.jrow .jt .jd{font-style:normal;font-weight:800;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;font-size:9px}
+@media (prefers-reduced-motion:reduce){.jrow.jdone{transition:none}}
 .days{position:relative;display:flex;align-items:center;gap:6px}
 .daynav{flex:none;width:30px;height:30px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center}
 .daynav:active{background:#ffffff12}
@@ -1867,14 +1873,31 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
   function enhance(){
     try{
       var deck=document.getElementById('deck');
-      if(deck&&deck.parentElement&&!deck.parentElement.querySelector('.jumplist')){
+      if(deck&&deck.parentElement){
         var P=(typeof plan==='function')?plan(selDay):[];
-        if(P.length){
+        var Lg=(typeof getLog==='function'&&typeof selDate==='function')?getLog(selDate()):null;
+        var dnr=0,q;
+        if(P.length&&typeof exDone==='function')for(q=0;q<P.length;q++){if(exDone(Lg,P[q]))dnr++;}
+        var jl=deck.parentElement.querySelector('.jumplist');
+        if(P.length&&!jl){
           var wrap=el('div','jumplist');
-          wrap.innerHTML='<div class="jhd">All '+P.length+' exercises</div>'+P.map(function(it,i){
-            return '<button class="jrow" data-act="openex" data-i="'+i+'"><span class="jn">'+(i+1)+'</span><span class="jb">'+esc(it.n)+'</span><span class="jt">'+tgt(it)+'</span></button>';
+          wrap.innerHTML='<div class="jhd">All '+P.length+' exercises'+(dnr?' \u00b7 '+dnr+' done':'')+'</div>'+P.map(function(it,i){
+            var dn2=(typeof exDone==='function')&&exDone(Lg,it);
+            return '<button class="jrow'+(dn2?' jdone':'')+'" data-act="openex" data-i="'+i+'"><span class="jn">'+(dn2?'\u2713':(i+1))+'</span><span class="jb">'+esc(it.n)+'</span><span class="jt">'+tgt(it)+(dn2?' <b class="jd">done</b>':'')+'</span></button>';
           }).join('');
           deck.parentElement.insertBefore(wrap, deck.nextSibling);
+        }else if(jl&&P.length){
+          var hd=jl.querySelector('.jhd');
+          if(hd){var ht='All '+P.length+' exercises'+(dnr?' \u00b7 '+dnr+' done':''); if(hd.textContent!==ht)hd.textContent=ht;}
+          var rows=jl.querySelectorAll('.jrow');
+          for(q=0;q<rows.length&&q<P.length;q++){
+            var it2=P[q],dn3=(typeof exDone==='function')&&exDone(Lg,it2);
+            if(rows[q].classList.contains('jdone')!==dn3)rows[q].classList.toggle('jdone',dn3);
+            var jn=rows[q].querySelector('.jn'),nt=dn3?'\u2713':String(q+1);
+            if(jn&&jn.textContent!==nt)jn.textContent=nt;
+            var jt=rows[q].querySelector('.jt'),tt=tgt(it2)+(dn3?' <b class="jd">done</b>':'');
+            if(jt&&jt.innerHTML!==tt)jt.innerHTML=tt;
+          }
         }
       }
       var days=document.querySelector('.days');
