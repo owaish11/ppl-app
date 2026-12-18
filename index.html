@@ -981,6 +981,15 @@ html[data-theme=dark] .tgt>div{min-width:0}
 html[data-theme=dark] .pg>.row{margin-top:2px}
 @media (prefers-reduced-motion:reduce){#app.enter .card,#app.enter .hero{animation:none}
  html[data-theme=dark] .btn:active,html[data-theme=dark] .stp button:active{transform:none}}
+
+/*P23HERO*/
+.p5dart.p23hero{opacity:1;background-position:50% 42%;transform:scale(1.05)}
+.p5dart{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.wuv{position:relative;margin:12px 0 2px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#0d0f12;border:1px solid rgba(255,255,255,.09)}
+.wuv img{width:100%;height:100%;object-fit:cover;opacity:.92;display:block}
+.wuv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wuv .p5dplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:var(--ac,#c6f432);color:#0a0d06;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.95);cursor:pointer}
+.wuv .p5dplay:before{content:"";display:block;width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 </style>
 </head>
 <body>
@@ -1006,7 +1015,12 @@ Object.keys(RIRMAP).forEach(function(k){
   ins.unshift(RIRMAP[k]);
   H[k]=[m,ins,err];
 });
-var VIDS={"Barbell bench press": "_FkbD0FhgVE", "Seated dumbbell shoulder press": "k6tzKisR3NY", "Incline dumbbell press": "8fXfwG4ftaQ", "Cable lateral raise": "lMJUXEvcMkQ", "Overhead rope triceps extension": "9Ark9S11uXw", "Cable triceps pushdown": "1FjkhpZsaxc", "Weighted pull-up or lat pulldown": "XtwelwPhcaw", "Barbell row or chest-supported row": "phVtqawIgbk", "Seated cable row, neutral grip": "8QuMq1GMMng", "Face pull": "IeOqdw9WI90", "Incline dumbbell curl": "uCUaRFlA9vE", "Hammer curl": "lmIo_gVE8T4", "Back squat": "dW3zj79xfrc", "Romanian deadlift": "vnEANU7BqqY", "Leg press": "EotSw18oR9w", "Seated or lying leg curl": "_lgE0gPvbik", "Standing calf raise": "wxwY7GXxL4k", "Hanging leg raise or ab wheel": "2n4UqRIJyk4", "Standing overhead press, barbell or dumbbell": "zoN5EH50Dro", "Incline barbell press": "98HWfiRonkE", "Machine chest press or dumbbell fly": "Qu7-ceCvq7w", "Dumbbell lateral raise": "Kl3LEzQ5Zqs", "Parallel-bar dip or close-grip bench": "133lrcsQKC8", "Overhead cable triceps extension": "9Ark9S11uXw", "Trap-bar or conventional deadlift": "v-SrIcAp3vM", "Neutral-grip lat pulldown": "aoHXhJ2x2BQ", "Chest-supported row, machine or T-bar": "snTBPBRCPPo", "Reverse pec-deck or rear-delt cable fly": "-TKqxK7-ehc", "Preacher or cable curl": "Iwqi47sPS2M", "Dumbbell shrug": "rFsSeClGnNA", "Hack squat or front squat": "_qv0m3tPd3s", "Hip thrust or 45° back extension": "_i6qpcI1Nw4", "Walking lunge or Bulgarian split squat": "or1frhkjBDc", "Leg extension": "uM86QE59Tgc", "Seated calf raise": "ar8nav0jGoE", "Cable crunch": "dkGwcfo9zto"};
+var VIDS={"Barbell bench press": "_FkbD0FhgVE", "Seated dumbbell shoulder press": "k6tzKisR3NY", "Incline dumbbell press": "8fXfwG4ftaQ", "Cable lateral raise": "lMJUXEvcMkQ", "Overhead rope triceps extension": "9Ark9S11uXw", "Cable triceps pushdown": "1FjkhpZsaxc", "Weighted pull-up or lat pulldown": "XtwelwPhcaw", "Barbell row or chest-supported row": "phVtqawIgbk", "Seated cable row, neutral grip": "8QuMq1GMMng", "Face pull": "IeOqdw9WI90", "Incline dumbbell curl": "uCUaRFlA9vE", "Hammer curl": "lmIo_gVE8T4", "Back squat": "dW3zj79xfrc", "Romanian deadlift": "vnEANU7BqqY", "Leg press": "EotSw18oR9w", "Seated or lying leg curl": "_lgE0gPvbik", "Standing calf raise": "wxwY7GXxL4k", "Hanging leg raise or ab wheel": "2n4UqRIJyk4", "Standing overhead press, barbell or dumbbell": "zoN5EH50Dro", "Incline barbell press": "98HWfiRonkE", "Machine chest press or dumbbell fly": "Qu7-ceCvq7w", "Dumbbell lateral raise": "Kl3LEzQ5Zqs", "Parallel-bar dip or close-grip bench": "133lrcsQKC8", "Overhead cable triceps extension": "9Ark9S11uXw", "Trap-bar or conventional deadlift": "v-SrIcAp3vM", "Neutral-grip lat pulldown": "aoHXhJ2x2BQ", "Chest-supported row, machine or T-bar": "snTBPBRCPPo", "Reverse pec-deck or rear-delt cable fly": "-TKqxK7-ehc", "Preacher or cable curl": "Iwqi47sPS2M", "Dumbbell shrug": "rFsSeClGnNA", "Hack squat or front squat": "_qv0m3tPd3s", "Hip thrust or 45° back extension": "_i6qpcI1Nw4", "Walking lunge or Bulgarian split squat": "or1frhkjBDc", "Leg extension": "uM86QE59Tgc", "Seated calf raise": "ar8nav0jGoE", "Cable crunch": "dkGwcfo9zto", "Warm-up Walk": "7yOxOrdE9aU", "Leg Swings": "3l31E2cMGMk", "Hip Circles": "fOwXSKOB560", "Bodyweight Squat": "PlDqgNcJJ2U", "Glute Bridge": "LkCJxld5Bj4", "Knee-to-Wall": "hJtARZbOTDU", "Arm Circles": "T8MVOZXquOk", "Band Pull-Apart": "MxQlSph7Zug", "Band Shoulder Dislocates": "Ki6hqKQz7F0", "Scap Push-up": "uTOKRtzvRtE", "Band External Rotation": "FeCio_IImxc", "Cat-Cow": "I171eRczR1M", "Dead Hang": "dOCQjaasbGs", "Scap Pull-up": "doJKUWPEZeo", "Band Face Pull": "qRwpXCefHRM", "Neck Rolls": "wKL_DXzd3qQ", "Quad Stretch": "BzGT9goTi9o", "Hamstring Stretch": "sctiIx9iWFQ", "Hip Flexor Stretch": "FmBd017WLrc", "Figure-4 Stretch": "4y4e-bJolHs", "Calf Stretch": "mtVqe4CR_60", "Butterfly Stretch": "1TiKRXK4znM", "Child Pose": "VH-Ws3K-x7k", "Doorway Chest Stretch": "T6ZozOBoyo8", "Cross-body Shoulder Stretch": "aIq0fLi8iak", "Triceps Stretch": "-7UYYTHcL94", "Wrist and Forearm Stretch": "A7sxqnrorhQ", "Lat Stretch": "lTRprj1Zt9A", "Biceps Wall Stretch": "9ZMI4IFvFWM", "Neck Side Stretch": "03ndRXpyEck"};
+/*P23HERO — optional hero image per exercise.
+   Add a line like  "Barbell bench press":"img/bench-press.jpg",  and drop the file in the img/ folder
+   (or give any full https URL). Anything without an entry keeps the YouTube thumbnail. */
+var HERO={};
+
 (function(){var o=ytu;ytu=function(n){var v=VIDS[n];return v?('https://www.youtube.com/watch?v='+v):o(n);};})();
 var D=[{"k": "mon", "t": "MON", "s": "Leg", "h": "Heavy Legs", "c": "LEG", "sub": "The hardest day of the week. Keep the squats two reps short of failure and the rest long.", "run": "After lifting: 30-45 min easy bike or incline walk.", "ex": [["Back squat", "4 x 5-8", "3 min"], ["Romanian deadlift", "3 x 8-10", "2-3 min"], ["Leg press", "3 x 10-12", "2 min"], ["Seated or lying leg curl", "4 x 10-15", "90 s"], ["Standing calf raise", "4 x 8-12", "60-90 s"], ["Hanging leg raise or ab wheel", "3 x 10-15", "60 s"]], "tip": "The hardest day of the week. Keep the squats two reps short of failure and the rest long. Stop 2 reps short of failure on the heavy sets, 1 RIR on machines and cables."},
 {"k": "tue", "t": "TUE", "s": "Push", "h": "Heavy Push", "c": "PUSH", "sub": "Press heavy while you are fresh. Rest 3 minutes between the bench sets.", "run": "After lifting: 30-45 min easy bike or incline walk.", "ex": [["Barbell bench press", "4 x 5-8", "3 min"], ["Seated dumbbell shoulder press", "3 x 8-12", "2 min"], ["Incline dumbbell press", "3 x 8-12", "2 min"], ["Cable lateral raise", "3 x 12-15", "60-90 s"], ["Overhead rope triceps extension", "3 x 10-15", "90 s"], ["Cable triceps pushdown", "2 x 12-15", "60 s"]], "tip": "Press heavy while you are fresh. Rest 3 minutes between the bench sets. Stop 2 reps short of failure on the heavy sets, 1 RIR on machines and cables."},
@@ -1322,7 +1336,9 @@ function info(n){
   var sf=kind==="comp"?"Start with a light weight. Add weight slowly. Ask a friend to watch you on heavy lifts. Stop if you feel sharp pain.":kind==="iso"?"Pick a weight you can control. Stop if you feel sharp pain in a joint.":"Go slowly. A little pull is fine. Stop if it hurts.";
   var tp=xx[1]||"Go slow and keep control. Stop the set when your form gets bad.";
   var q=encodeURIComponent(n);
-  sheet('<div class="eb">'+esc(catOf(n))+'</div><h2 style="font-size:26px;margin:4px 0 12px">'+esc(n)+'</h2><div class="row wrap"><a class="btn" style="flex:1" target="_blank" rel="noopener" href="'+ytu(n)+'"><span class="ytl">'+YTL+'</span>Watch on YouTube</a><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n+" exercise")+'">Images</a></div><p class="sm mut" style="margin-top:8px">Opens the form video for this exercise.</p>'
+  sheet('<div class="eb">'+esc(catOf(n))+'</div><h2 style="font-size:26px;margin:4px 0 12px">'+esc(n)+'</h2>'
+   +((VIDS[n]&&(WUN.indexOf(n)>-1||CDN.indexOf(n)>-1))?'<div class="wuv" data-v="'+VIDS[n]+'"><img src="https://i.ytimg.com/vi/'+VIDS[n]+'/hqdefault.jpg" alt=""><button class="p5dplay" data-act="wuvplay" aria-label="Play video"></button></div><p class="sm mut" style="margin:2px 0 10px">Short form video. Tap play.</p>':'')
+   +'<div class="row wrap"><a class="btn" style="flex:1" target="_blank" rel="noopener" href="'+ytu(n)+'"><span class="ytl">'+YTL+'</span>Watch on YouTube</a><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n+" exercise")+'">Images</a></div><p class="sm mut" style="margin-top:8px">Opens the form video for this exercise.</p>'
    +'<h3>Muscles</h3><p class="sm mut" style="margin-bottom:6px">Works: '+esc(x[0]||"see below")+'</p><div>'+(m.length?tags([m[0]],true)+tags(m.slice(1),false):'<span class="mut sm">Not set</span>')+'</div><p class="sm mut" style="margin-top:6px">The bright tag is the main muscle. The others help. Tap a muscle to learn more.</p>'
    +'<h3>Details</h3><div class="card flat"><div class="li"><b style="flex:1">Equipment</b><span class="mut sm" style="text-align:right">'+esc(EQ[n]||"Bodyweight")+'</span></div><div class="li"><b style="flex:1">Difficulty</b><span class="mut sm">'+(ADV.indexOf(n)>-1?"A bit harder":"Easy to start")+'</span></div>'+(it?'<div class="li"><b style="flex:1">Recommended</b><span class="mut sm">'+tgt(it)+'</span></div><div class="li"><b style="flex:1">Rest</b><span class="mut sm">'+it.rest+' sec</span></div>':'')+'</div>'
    +(ALT[n]?'<h3>Alternate options</h3><div class="card flat">'+ALT[n].map(function(a){return '<div class="li" data-act="info" data-n="'+esc(a[0])+'" style="cursor:pointer"><b style="flex:1">'+esc(a[0])+'</b><span class="mut sm" style="text-align:right;max-width:60%">'+esc(a[1])+'</span></div>'}).join("")+'</div><p class="sm mut" style="margin-top:6px">Tap an alternate to see how to do it.</p>':'')
@@ -1631,7 +1647,8 @@ document.addEventListener("click",function(ev){
     var it={n:nm,sets:sets,lo:lo,hi:hi,rest:rest,unit:$("#eu").value},pm=$("#em").value;if(pm&&!M[nm])S.cm[nm]=pm;
     if(i>=0){var old=plan(selDay)[i].n;plan(selDay)[i]=it;if(old!==nm){}}else plan(selDay).push(it);save();closeSheet();render(true)}
   else if(a==="delex"){if(confirm("Remove this exercise from "+DN[DK.indexOf(selDay)]+"? Logged history stays.")){plan(selDay).splice(i,1);save();closeSheet();render(true)}}
-  else if(a==="info")info(n);else if(a==="mus")muscle(t.dataset.m);else if(a==="close")closeSheet();else if(a==="guide")guideSheet();else if(a==="wtg")wtGuide();else if(a==="impold")impOldSheet();else if(a==="doimp")doImpOld();
+  else if(a==="info")info(n);else if(a==="mus")muscle(t.dataset.m);else if(a==="close")closeSheet();else if(a==="guide")guideSheet();else if(a==="wuvplay"){var wb=t.closest?t.closest(".wuv"):null;if(wb){var vv=wb.dataset.v;wb.innerHTML='<iframe src="https://www.youtube.com/embed/'+vv+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Form video" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>'}}
+  else if(a==="wtg")wtGuide();else if(a==="impold")impOldSheet();else if(a==="doimp")doImpOld();
   else if(a==="rest")startRest(+t.dataset.s);else if(a==="tstop"){hideT()}else if(a==="tadd"){TM.end+=3e4;tickT()}
   else if(a==="step"){L=mat(n);var s0=L.ex[n][i];if(!s0)return;var f0=t.dataset.fld,d0=+t.dataset.d,cur=num(s0[f0]),pv0=prevSessions(n,selDate()),base=cur;
     if(!(cur>0)&&d0>0){var ps0=pv0.length?wsets(S.logs[pv0[0]].ex[n]):[];var pr0=ps0.length?num((ps0[Math.min(i,ps0.length-1)]||{})[f0]):0;if(pr0>0)base=pr0-d0*(f0==="w"?wstep(n):1)}
@@ -2043,6 +2060,14 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
       el.querySelector(".p5dvid").innerHTML='<iframe src="https://www.youtube.com/embed/'+v+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Form video" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
     });
     el.querySelector(".p5dwrap").addEventListener("scroll",par,{passive:true});
+    if(!reduce){
+      el.addEventListener("pointermove",function(ev){
+        var a2=el.querySelector(".p5dart");if(!a2)return;
+        var r=el.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width-.5,py=(ev.clientY-r.top)/r.height-.5;
+        a2.style.transform="perspective(900px) scale(1.06) rotateX("+(-py*3.4).toFixed(2)+"deg) rotateY("+(px*4.4).toFixed(2)+"deg)";
+      });
+      el.addEventListener("pointerleave",function(){var a2=el.querySelector(".p5dart");if(a2)a2.style.transform="";});
+    }
     return el;
   }
 
@@ -2098,7 +2123,11 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     el.querySelector(".p5dcues").innerHTML=ch||'<li>'+esc2((x&&x[0])||"Keep the form strict and controlled.")+'</li>';
     var V=G("VIDS")||{}, vid=V[nm]||"";
     var art=el.querySelector(".p5dart");
-    if(art) art.style.backgroundImage=vid?'url("https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg")':"none";
+    var hv="";try{hv=(typeof HERO!=="undefined"&&HERO[nm])||"";}catch(e){}
+    if(art){
+      if(hv){art.style.backgroundImage='url("'+hv+'")';art.classList.add("p23hero")}
+      else{art.style.backgroundImage=vid?'url("https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg")':"none"}
+    }
     el.querySelector(".p5dvid").innerHTML='<button class="p5dplay">'
       +(vid?'<img alt="" src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg">':'')
       +'<i>'+(vid?'\u25b6 Play form video':'No video saved')+'</i></button>';
