@@ -984,6 +984,23 @@ html[data-theme=dark] .pg>.row{margin-top:2px}
 
 /*P23HERO*/
 .p5dart.p23hero{opacity:1;background-position:50% 62%;transform:scale(1)}
+/*P24BIG*/
+.p23bigwrap{position:relative;margin:14px 0 6px;border-radius:24px;overflow:hidden;background:#0d0f12;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -34px rgba(0,0,0,.95)}
+.p23big{position:relative;width:100%;aspect-ratio:1/1;background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.14) translateY(12px);opacity:0;transition:transform 1.15s cubic-bezier(.16,1,.3,1),opacity .7s ease}
+.p5d.on .p23big{transform:scale(1);opacity:1}
+@keyframes p23in{from{transform:scale(1.14) translateY(12px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.p5d.on .p23big{animation:p23in 1.05s cubic-bezier(.16,1,.3,1) both}
+.p23bigsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,16,0) 58%,rgba(11,13,16,.82) 100%)}
+.p23how{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:9px;padding:13px 15px;border-radius:15px;border:1px solid rgba(198,246,52,.32);background:rgba(9,12,7,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left}
+.p23how i{font-style:normal;color:#c6f432;font-size:11px;line-height:1}
+.p23how em{margin-left:auto;font-style:normal;color:#c6f432;font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.p23sheetbg{position:fixed;inset:0;z-index:8;background:rgba(3,5,7,.62);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.p23sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;max-height:78vh;overflow-y:auto;background:#0b0d10;border-radius:24px 24px 0 0;border-top:1px solid rgba(255,255,255,.1);padding:16px 20px 24px;transform:translateY(103%);transition:transform .44s cubic-bezier(.16,1,.3,1);box-shadow:0 -30px 60px -20px rgba(0,0,0,.9)}
+.p5d.p23open .p23sheet{transform:translateY(0)}
+.p5d.p23open .p23sheetbg{opacity:1;pointer-events:auto}
+.p23sheeth{display:flex;align-items:center;font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#c6f432;margin-bottom:6px}
+.p23sheetx{margin-left:auto;font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.p23big{transform:none;opacity:1;transition:none}.p5d.on .p23big{animation:none}.p23sheet{transition:none}}
 .p5dhero:has(.p23hero) .p5dscrim{background:linear-gradient(180deg,rgba(11,13,16,.30) 0%,rgba(11,13,16,.34) 40%,rgba(11,13,16,.62) 76%,#0b0d10 100%),linear-gradient(100deg,rgba(11,13,16,.88) 0%,rgba(11,13,16,.40) 44%,rgba(11,13,16,0) 78%)}
 .p5dhero:has(.p23hero) .p5dglow{opacity:.5}
 .p5dart{transition:transform .45s cubic-bezier(.22,1,.36,1)}
@@ -1021,7 +1038,7 @@ var VIDS={"Barbell bench press": "_FkbD0FhgVE", "Seated dumbbell shoulder press"
 /*P23HERO — optional hero image per exercise.
    Add a line like  "Barbell bench press":"img/bench-press.jpg",  and drop the file in the img/ folder
    (or give any full https URL). Anything without an entry keeps the YouTube thumbnail. */
-var HERO={"Barbell bench press":"bench-s1.jpg"};
+var HERO={"Barbell bench press":"bench-p1.jpg"};
 
 (function(){var o=ytu;ytu=function(n){var v=VIDS[n];return v?('https://www.youtube.com/watch?v='+v):o(n);};})();
 var D=[{"k": "mon", "t": "MON", "s": "Leg", "h": "Heavy Legs", "c": "LEG", "sub": "The hardest day of the week. Keep the squats two reps short of failure and the rest long.", "run": "After lifting: 30-45 min easy bike or incline walk.", "ex": [["Back squat", "4 x 5-8", "3 min"], ["Romanian deadlift", "3 x 8-10", "2-3 min"], ["Leg press", "3 x 10-12", "2 min"], ["Seated or lying leg curl", "4 x 10-15", "90 s"], ["Standing calf raise", "4 x 8-12", "60-90 s"], ["Hanging leg raise or ab wheel", "3 x 10-15", "60 s"]], "tip": "The hardest day of the week. Keep the squats two reps short of failure and the rest long. Stop 2 reps short of failure on the heavy sets, 1 RIR on machines and cables."},
@@ -2032,10 +2049,12 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     el.className="p5d"; el.id="p5d";
     el.innerHTML='<div class="p5dbg"></div><div class="p5dwrap"><div class="p5dpanel">'
       +'<div class="p5dhero"><div class="p5dart"></div><div class="p5dscrim"></div><div class="p5dburst"></div><div class="p5dglow"></div><div class="p5dkick"></div><h1 class="p5dtitle"></h1><div class="p5dmeta"></div></div>'
-      +'<div class="p5dbody"><div class="p5dtags"></div><div class="p5dstats"></div><div class="p5dvid"></div>'
-      +'<h3 class="p5dh3">How to do it</h3><ol class="p5dcues"></ol>'
+      +'<div class="p5dbody"><div class="p5dtags"></div><div class="p5dstats"></div>'
+      +'<div class="p23bigwrap"><div class="p23big"></div><div class="p23bigsh"></div><button class="p23how" data-p23="steps"><i>&#9654;</i> How to do it <em class="p23hown"></em></button></div>'
+      +'<div class="p5dvid"></div>'
       +'<div class="p5dacts"><button class="btn w p5dlog">Log sets</button><button class="btn g p5dshut">Close</button></div></div>'
       +'</div></div>'
+      +'<div class="p23sheetbg"></div><div class="p23sheet"><div class="p23sheeth">How to do it<i class="p23sheetx">\u2715</i></div><ol class="p5dcues"></ol><button class="btn w p23sheetdone" style="margin-top:14px">Got it</button></div>'
       +'<button class="p5dclose" aria-label="Close">\u2715</button>';
     document.body.appendChild(el);
     el.querySelector(".p5dbg").addEventListener("click",function(){shut();});
@@ -2130,6 +2149,19 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
       if(hv){art.style.backgroundImage='url("'+hv+'")';art.classList.add("p23hero")}
       else{art.style.backgroundImage=vid?'url("https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg")':"none"}
     }
+    var big=el.querySelector(".p23big"),bigw=el.querySelector(".p23bigwrap");
+    if(bigw){
+      var bi=hv||(vid?'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg':'');
+      if(bi){big.style.backgroundImage='url("'+bi+'")'}else{bigw.style.display="none"}
+    }
+    var hn=el.querySelector(".p23hown");
+    if(hn){hn.textContent=el.querySelectorAll(".p5dcues li").length+" steps"}
+    el.classList.remove("p23open");
+    var hb=el.querySelector(".p23how");
+    if(hb)hb.onclick=function(){el.classList.add("p23open")};
+    var sb=el.querySelector(".p23sheetbg"),sx=el.querySelector(".p23sheetx"),sd=el.querySelector(".p23sheetdone");
+    var shut=function(){el.classList.remove("p23open")};
+    if(sb)sb.onclick=shut; if(sx)sx.onclick=shut; if(sd)sd.onclick=shut;
     el.querySelector(".p5dvid").innerHTML='<button class="p5dplay">'
       +(vid?'<img alt="" src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg">':'')
       +'<i>'+(vid?'\u25b6 Play form video':'No video saved')+'</i></button>';
