@@ -1019,6 +1019,14 @@ html[data-theme=dark] .pg>.row{margin-top:2px}
 [data-theme=light] .deck .dcard.isdone{background:linear-gradient(180deg,color-mix(in srgb,var(--s1) 88%,#000 12%),var(--s1));border-color:color-mix(in srgb,var(--ac) 34%,var(--ln))}
 [data-theme=light] .deck .dcard.isdone .dname{opacity:.8}
 @media (prefers-reduced-motion:reduce){.deck .dcard.isdone{transition:none}}
+
+/* v433: completed exercise card in the workout ring */
+.p7rc.isdone{border-color:rgba(198,246,54,.30);box-shadow:0 26px 60px -22px rgba(0,0,0,.86),0 0 26px -10px rgba(198,246,54,.42),inset 3px 0 0 rgba(198,246,54,.6)}
+.p7rc.isdone .p7pos{color:#c6f432}
+.p7rc.isdone .p7nm{color:rgba(255,255,255,.60)}
+.p7rc.isdone .p7tg{color:rgba(255,255,255,.42)}
+.p7rc.isdone .p7mu{color:rgba(198,246,54,.55)}
+.p7rc.isdone:after{background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.52))}
 </style>
 </head>
 <body>
@@ -2332,11 +2340,13 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     }
     stage.innerHTML='';
     cards=[];
+    var LD=getLog(selDate());
     for(var i=0;i<P.length;i++){
       var it=P[i];
+      var dnx=exDone(LD,it);
       var c=document.createElement('div');
-      c.className='p7rc'; c.setAttribute('data-i',String(i));
-      c.innerHTML='<div class="p7pos">EXERCISE '+(i+1)+' OF '+P.length+'</div>'
+      c.className='p7rc'+(dnx?' isdone':''); c.setAttribute('data-i',String(i));
+      c.innerHTML='<div class="p7pos">'+(dnx?'\u2713 DONE':'EXERCISE '+(i+1)+' OF '+P.length)+'</div>'
         +'<div class="p7nm">'+esc2(it.n)+'</div>'
         +'<div class="p7tg">'+esc2(label(it))+'</div>'
         +'<div class="p7mu">'+esc2(muscles(it.n))+'</div>';
