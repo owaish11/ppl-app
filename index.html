@@ -1045,6 +1045,25 @@ html[data-theme=dark] .pg>.row{margin-top:2px}
 .p7rc.isdone .p7tg{color:rgba(255,255,255,.42)}
 .p7rc.isdone .p7mu{color:rgba(198,246,54,.55)}
 .p7rc.isdone:after{background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.52))}
+/* ---------- v3.24: athletic profile - self-test wizard, quality bars, power and speed log ---------- */
+.athq{font-size:20px;line-height:1.32;font-weight:750;letter-spacing:-.02em;margin:2px 0 6px}
+.atho{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font-size:14.5px;font-weight:650;line-height:1.35;margin-bottom:8px;cursor:pointer;min-height:52px}
+.atho:active{transform:scale(.985)}
+.atho.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--s1));box-shadow:0 0 0 1px var(--ac) inset}
+.atho.athno{background:transparent;border-style:dashed;color:var(--mut);font-weight:600}
+.athrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.athrow:last-of-type{border-bottom:0}
+.athrow .athnm{width:90px;flex:none;line-height:1.15}
+.athrow .athnm b{display:block;font-size:13.5px}
+.athrow .athnm span{display:block;font-size:11px;margin-top:2px}
+.athrow .bar{flex:1;min-width:0}
+.athrow .athv{width:48px;flex:none;text-align:right;line-height:1.1}
+.athrow .athv b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.athrow .athv span{display:block;font-size:10.5px;font-weight:700}
+.athspark{display:block;width:100%;height:64px;margin:10px 0 2px}
+.athchips{display:flex;flex-wrap:wrap;gap:6px}
+.athchips .chip2{cursor:pointer;min-height:34px;color:var(--ink)}
+.athchips .chip2.on{background:color-mix(in srgb,var(--ac) 18%,var(--s2));border-color:var(--ac);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1334,7 +1353,7 @@ function vHome(){
   h+=remBanner()+bkBanner();h+=rdHomeCard();
   h+='<h3>Last workout</h3><div class="card flat">'+(last?'<div class="li"><div class="tx" data-act="sess" data-d="'+last+'"><b>'+sessName(S.logs[last])+'</b><span>'+fd(last)+' \u00b7 '+nWork(S.logs[last])+' working sets \u00b7 '+Math.round(vol(S.logs[last]))+' kg'+(S.logs[last].status==="partial"?' \u00b7 partial':'')+'</span></div></div>':'<div class="li"><span class="mut sm">No completed workout yet.</span></div>')+'</div>';
   h+='<h3>This week</h3><div class="card"><div class="stats"><div><b>'+wl.length+'/'+pl+'</b><span>Workouts</span></div><div><b>'+wsN+'</b><span>Working sets</span></div><div><b>'+pr+'</b><span>PRs</span></div></div></div>';
-  h+=mmHomeCard();
+  h+=mmHomeCard();h+=(typeof athHomeCard==="function"?athHomeCard():"");
   h+=vToday();
   h+='<p class="sm mut" style="text-align:center;margin:26px 0 4px">OWAISH v'+VER+'</p>';
   return h}
@@ -1593,7 +1612,7 @@ function vSet(){
 function migSheet(){var m=S.mig;if(!m)return;sheet('<h2 style="font-size:24px">'+(m.ok?"Your data was upgraded":"Data migration")+'</h2>'+(m.ok?'<div class="card" style="margin-top:14px"><div class="stats"><div><b>'+m.workouts+'</b><span>Workouts</span></div><div><b>'+m.sets+'</b><span>Sets</span></div><div><b>'+m.weights+'</b><span>Body weights</span></div></div></div><p class="mut">Your old data was copied to a backup first and the original was not changed.'+(m.runs||m.rec?' '+m.runs+' running and '+m.rec+' recovery entries are no longer used in this app, but they are kept in the backup.':'')+(m.skipped?' '+m.skipped+' invalid entries were skipped.':'')+'</p><button class="btn g w" style="margin-top:14px" data-act="olddl">Download old data (JSON)</button>':'<p class="mut" style="margin-top:10px">'+esc(m.msg)+'</p>')+'<button class="btn w" style="margin-top:12px" data-act="migok">OK</button>')}
 
 /* ---------- v3: Track (food, walk & run, weight, water) ---------- */
-var VER="3.23";
+var VER="3.24";
 /* name|kcal|protein|carbs|fat per 100 g|grams per piece|piece name. Typical home-style estimates. */
 var FDB=("Roti / Chapati (plain)|300|10|50|7|40|roti;Paratha (plain)|320|7|45|13|80|paratha;Rice, cooked (chawal)|130|2.7|28|0.3|150|katori;Brown rice, cooked|112|2.3|23.5|0.8|150|katori;Dal, cooked (toor / moong)|110|6.5|16|2|150|katori;Rajma curry|125|6.5|17|3|150|katori;Chana, boiled (chickpeas)|164|8.9|27|2.6|100|katori;Chole curry|150|7|20|5|150|katori;Sabzi, mixed veg (cooked)|80|2|9|4|120|katori;Aloo sabzi|100|2|15|4|120|katori;Bhindi sabzi|90|2|8|6|120|katori;Palak paneer|150|7|5|11|150|katori;Paneer|265|18|1.2|20|50|cube serving;Egg, boiled / whole|155|13|1.1|11|50|egg;Egg white|52|11|0.7|0.2|33|egg white;Omelette (egg, with oil)|190|12|1|15|60|egg omelette;Chicken breast, cooked|165|31|0|3.6|100|piece;Chicken curry|150|15|4|8|150|katori;Chicken with skin, cooked|215|26|0|12|100|piece;Fish, cooked (rohu etc.)|130|20|0|5|100|piece;Mutton curry|200|17|3|13|150|katori;Milk, full cream|67|3.4|4.8|3.9|250|glass;Milk, toned|58|3.1|4.7|3|250|glass;Curd / Dahi|60|3.1|4.7|3.3|100|katori;Lassi, sweet|90|3|14|2.5|250|glass;Chaas / Buttermilk|25|1.5|3|0.6|250|glass;Whey protein powder|400|80|8|6|30|scoop;Banana|89|1.1|23|0.3|120|banana;Apple|52|0.3|14|0.2|180|apple;Mango|60|0.8|15|0.4|200|mango;Orange|47|0.9|12|0.1|130|orange;Papaya|43|0.5|11|0.3|150|bowl;Watermelon|30|0.6|8|0.2|200|bowl;Dates (khajoor)|282|2.5|75|0.4|8|date;Peanuts|567|26|16|49|30|handful;Almonds (badam)|579|21|22|50|23|handful;Cashew (kaju)|553|18|30|44|30|handful;Peanut butter|590|25|20|50|16|tbsp;Oats, dry|389|17|66|7|40|bowl dry;Poha, cooked|130|2.5|25|2.5|150|plate;Upma, cooked|120|3|18|4|150|plate;Idli|130|4|27|0.4|40|idli;Dosa, plain|165|3.9|25|5.5|90|dosa;Sambar|50|2.5|7|1.5|150|katori;Bread, white|265|9|49|3.2|28|slice;Bread, brown|250|10|43|4|28|slice;Sattu (roasted gram flour)|406|20|65|7|30|glass mix;Soya chunks, dry|345|52|33|0.5|30|handful;Tofu|76|8|2|4.8|100|piece;Moong sprouts|30|3|6|0.2|100|bowl;Khichdi|105|4|18|2|200|plate;Biryani, chicken|165|8.5|21|5|250|plate;Samosa|308|5|32|17|60|samosa;Potato, boiled|87|1.9|20|0.1|100|potato;Sweet potato, boiled|86|1.6|20|0.1|130|piece;Salad (cucumber, tomato)|15|0.7|3|0.1|100|bowl;Chai with milk and sugar|47|1.5|7|1.5|150|cup;Sugar|400|0|100|0|5|tsp;Jaggery (gur)|383|0.4|98|0.1|10|piece;Honey|304|0.3|82|0|21|tbsp;Ghee|900|0|0|100|5|tsp;Cooking oil|884|0|0|100|5|tsp;Butter|717|0.9|0.1|81|10|tsp;Gulab jamun|300|5|45|12|40|piece;Ice cream|207|3.5|24|11|70|scoop").split(";").map(function(r){var a=r.split("|");return{n:a[0],k:+a[1],p:+a[2],c:+a[3],f:+a[4],u:+a[5],un:a[6]}});
 var TR={v:"act",fd:today(),sel:-1,cust:false};
@@ -1740,8 +1759,8 @@ function rdHomeCard(){
 
 function render(keep){
   document.documentElement.setAttribute("data-theme",S.set.theme==="light"?"light":"dark");document.documentElement.setAttribute("data-pal",curPal());setAcc(tab==="home"?DK[new Date().getDay()]:tab==="work"?selDay:null);
-  var y=window.scrollY,f={home:vHome,work:vWork,fuel:vFuel,track:vTrack,hist:vHist,set:vSet}[tab];$("#app").innerHTML=f();$("#app").className=keep?"":"enter";
-  var ic={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',work:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',track:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',fuel:'<path d="M12 22a6 6 0 0 0 6-6c0-5-4-6-4-11 0 0-1.5 2-3 2 0-2-1-4-1-4-3 3-4 7-4 9a6 6 0 0 0 6 10z"/>',hist:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'},nm={home:"Home",work:"Workout",fuel:"Fuel",track:"Walk",hist:"History",set:"Settings"};
+  var y=window.scrollY,f={home:vHome,work:vWork,fuel:vFuel,ath:(typeof vAth==="function"?vAth:vHome),track:vTrack,hist:vHist,set:vSet}[tab];$("#app").innerHTML=f();$("#app").className=keep?"":"enter";
+  var ic={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',work:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',track:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',fuel:'<path d="M12 22a6 6 0 0 0 6-6c0-5-4-6-4-11 0 0-1.5 2-3 2 0-2-1-4-1-4-3 3-4 7-4 9a6 6 0 0 0 6 10z"/>',ath:'<path d="M13 2 4.5 13.5H10l-1 8.5 9-12H12z"/>',hist:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'},nm={home:"Home",work:"Workout",fuel:"Fuel",ath:"Athlete",track:"Walk",hist:"History",set:"Settings"};
   if(!ic[tab])tab='home';$("#nav").innerHTML=Object.keys(ic).filter(function(k){return k!=="track"}).map(function(k){return '<button class="'+(k===tab?"on":"")+'" data-act="goto" data-t="'+k+'" aria-label="'+nm[k]+'"><svg viewBox="0 0 24 24">'+ic[k]+'</svg>'+nm[k]+'</button>'}).join("");
   window.scrollTo(0,keep?y:0);if(!keep&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var kb=document.querySelector(".bigk b");if(kb){var tv=+kb.textContent||0,t0=performance.now();(function st(n){var p=Math.min(1,(n-t0)/700);kb.textContent=Math.round(tv*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)})(t0)}}}
 function curItem(n){var r=null;plan(selDay).forEach(function(q){if(q.n===n)r=q});return r}
@@ -2786,6 +2805,182 @@ A2.forEach(function(k){if(ADV.indexOf(k)<0)ADV.push(k);});
     },20);
   },true);
 })();
+</script>
+<script>
+/* ---------- v3.24: athletic profile - five-quality self test, plus a power and speed log ---------- */
+var ATHK=["strength","power","speed","endurance","agility"];
+var ATHN={strength:"Strength",power:"Power",speed:"Speed",endurance:"Endurance",agility:"Agility"};
+var ATHC={strength:"#a78bfa",power:"#f59e0b",speed:"#38bdf8",endurance:"#34d399",agility:"#f472b6"};
+var ATHQ=[
+{q:"strength",t:"Back squat: your best clean set of 5, as a share of your bodyweight",h:"A set with about one rep left in the tank. No grinders.",o:["Under 0.6\u00d7 bodyweight","0.6\u00d7 to 1.0\u00d7","1.0\u00d7 to 1.3\u00d7","Over 1.3\u00d7"]},
+{q:"strength",t:"Bench press: your best clean set of 5, as a share of your bodyweight",h:"Feet down, bar to the chest, no bounce.",o:["Under 0.4\u00d7 bodyweight","0.4\u00d7 to 0.6\u00d7","0.6\u00d7 to 0.85\u00d7","Over 0.85\u00d7"]},
+{q:"strength",t:"Deadlift: your best clean set of 3, as a share of your bodyweight",h:"From the floor, back position held. A trap bar counts.",o:["Under 0.8\u00d7 bodyweight","0.8\u00d7 to 1.2\u00d7","1.2\u00d7 to 1.6\u00d7","Over 1.6\u00d7"]},
+{q:"power",t:"Standing vertical jump, countermovement",h:"Warm up first, then three tries. Chalk a wall or film it on your phone and read the mark.",o:["Under 30 cm","30 to 39 cm","40 to 49 cm","50 cm or more"]},
+{q:"power",t:"Standing broad jump, feet together, two-foot landing",h:"Three tries, measured heel to toe, land balanced.",o:["Under 150 cm","150 to 189 cm","190 to 219 cm","220 cm or more"]},
+{q:"power",t:"Overhead medicine-ball throw, 3 to 5 kg",h:"Sitting or standing, throw it back over your head, measure from the throw line.",o:["Under 5 m","5 to 7 m","7 to 9 m","9 m or more"]},
+{q:"speed",t:"10 m sprint from a standing start",h:"Film at 60 fps or use a timing app. Two runs, take the better one.",o:["Over 2.4 s","2.1 to 2.4 s","1.9 to 2.1 s","Under 1.9 s"]},
+{q:"speed",t:"30 m sprint from a standing start",h:"Same session as the 10 m, with full rest between runs.",o:["Over 5.4 s","4.8 to 5.4 s","4.3 to 4.8 s","Under 4.3 s"]},
+{q:"speed",t:"20 m sprint from a standing start",h:"Or run 30 m and read the 20 m split off the video.",o:["Over 3.6 s","3.2 to 3.6 s","2.9 to 3.2 s","Under 2.9 s"]},
+{q:"endurance",t:"Push-ups in one set, chest to fist height",h:"Full range, no resting at the top. Stop when the form breaks.",o:["Under 10","10 to 19","20 to 34","35 or more"]},
+{q:"endurance",t:"Front plank hold, strict",h:"Elbows under the shoulders, hips level. Stop when the hips drop.",o:["Under 45 s","45 to 89 s","90 to 149 s","150 s or more"]},
+{q:"endurance",t:"1 km run time",h:"A track or a measured loop. Best effort, not a jog.",o:["Over 6:00","5:00 to 6:00","4:15 to 5:00","Under 4:15"]},
+{q:"agility",t:"5-10-5 shuttle, three lines 5 m apart",h:"Sprint 5 m, turn, 10 m back, turn, 5 m through. Two tries.",o:["Over 6.0 s","5.4 to 6.0 s","4.9 to 5.4 s","Under 4.9 s"]},
+{q:"agility",t:"4 \u00d7 10 m shuttle, a foot on the line at each turn",h:"Four lengths of 10 m, turning on every line.",o:["Over 11.5 s","10.5 to 11.5 s","9.6 to 10.5 s","Under 9.6 s"]},
+{q:"agility",t:"Line hops side to side, 15 seconds",h:"One line on the floor, both feet across it. Count the landings.",o:["Under 25","25 to 34","35 to 44","45 or more"]}
+];
+var ATHADV={
+strength:"This one is already covered by the plan you are on. Keep the double progression: add a rep each week, then add 2.5 kg upper body or 5 kg lower body. Do not stack extra pressing or squatting on top of six lifting days.",
+power:"Two short blocks a week, fresh, before the main lift: 4 sets of 3 jumps or medicine-ball throws, full rest between sets, and stop the moment the height or distance drops. Power is trained fast, never to failure.",
+speed:"One session a week, after an upper-body day: 4 to 6 sprints of 20 m at about 95 percent, walk back, full rest. Stop the session if a run gets slower.",
+endurance:"Use the conditioning already in your plan: two easy 30 to 40 minute bike or incline-walk sessions at a pace where you can still talk. Do not add hard intervals on top of six lifting days.",
+agility:"Once a week, fresh: 4 to 6 sets of the 5-10-5 shuttle or 15-second line hops, full rest between sets. Ten minutes is enough."
+};
+var ATHM={
+pw:[{k:"vj",n:"Vertical jump",u:"cm",lo:5,hi:120,ph:"e.g. 42"},{k:"bj",n:"Broad jump",u:"cm",lo:30,hi:400,ph:"e.g. 190"},{k:"mb",n:"Med-ball throw",u:"m",lo:0.5,hi:25,ph:"e.g. 6.5"}],
+sp:[{k:"10",n:"10 m sprint",u:"s",lo:1,hi:6,ph:"e.g. 2.05"},{k:"30",n:"30 m sprint",u:"s",lo:2.5,hi:12,ph:"e.g. 4.9"}]
+};
+var ATHPICK={pw:"vj",sp:"10"};
+var ATHW={on:false,i:0,a:{}};
+
+function athS(){if(!S.ath||typeof S.ath!=="object")S.ath={};var a=S.ath;if(!Array.isArray(a.tests))a.tests=[];if(!Array.isArray(a.pw))a.pw=[];if(!Array.isArray(a.sp))a.sp=[];return a}
+function athCalc(ans){
+  var q={},vals=[];
+  ATHK.forEach(function(k){var s=0,n=0;ATHQ.forEach(function(x,i){if(x.q!==k)return;var v=ans[i];if(v==null||v==="")return;s+=+v;n++});q[k]={n:n,sc:n?Math.round(s/(n*3)*100):null}});
+  ATHK.forEach(function(k){if(q[k].sc!=null)vals.push(q[k].sc)});
+  var ov=vals.length?Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length):null;
+  var weak=null,best=null;
+  ATHK.forEach(function(k){if(q[k].n<2)return;if(weak===null||q[k].sc<q[weak].sc)weak=k;if(best===null||q[k].sc>q[best].sc)best=k});
+  return{q:q,ov:ov,weak:weak,best:best}}
+function athTag(v){if(v==null)return "Not enough answers yet";if(v>=75)return "Strong across the board";if(v>=60)return "A solid base";if(v>=45)return "Middle of the road";if(v>=30)return "Early base";return "Starting out"}
+function athFmt(v){v=num(v);return v>=100?String(Math.round(v)):String(Math.round(v*100)/100)}
+function athSpark(vals){
+  if(!vals||vals.length<2)return "";
+  var w=300,h=66,p=8,mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),rg=(mx-mn)||Math.max(1,Math.abs(mx)*0.1);
+  var pts=vals.map(function(v,i){return[p+(w-2*p)*(i/(vals.length-1)),p+(h-2*p)*(1-(v-mn)/rg)]});
+  var d=pts.map(function(pt,i){return(i?"L":"M")+pt[0].toFixed(1)+" "+pt[1].toFixed(1)}).join(" ");
+  var area=d+" L"+pts[pts.length-1][0].toFixed(1)+" "+(h-p)+" L"+pts[0][0].toFixed(1)+" "+(h-p)+" Z";
+  var dots=pts.map(function(pt){return'<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="2.4" fill="var(--ac)"/>'}).join("");
+  return'<svg class="athspark" viewBox="0 0 '+w+" "+h+'" role="img" aria-label="Trend">'
+    +'<path d="'+area+'" fill="var(--ac)" opacity=".13"/>'
+    +'<path d="'+d+'" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+dots+"</svg>"}
+function athBars(rec,prev){
+  var h='<div class="card">';
+  ATHK.forEach(function(k){
+    var cell=rec.q&&rec.q[k]?rec.q[k]:{n:0,sc:null},v=cell.sc,n=cell.n||0;
+    var pv=prev&&prev.q&&prev.q[k]?prev.q[k].sc:null,dl=(v!=null&&pv!=null)?v-pv:null;
+    h+='<div class="athrow"><div class="athnm"><b>'+ATHN[k]+'</b><span class="sm mut">'+(n?(n+"/3 tested"):"not tested")+'</span></div>'
+      +'<div class="bar"><i style="width:'+(v==null?0:v)+'%;background:'+ATHC[k]+'"></i></div>'
+      +'<div class="athv"><b>'+(v==null?"\u2013":v)+'</b>'+(dl!=null?'<span style="color:'+(dl>0?"#22c55e":dl<0?"#ef4444":"var(--mut)")+'">'+(dl>0?"+":"")+dl+"</span>":'<span class="sm mut">/100</span>')+"</div></div>"});
+  h+='<p class="sm mut" style="margin-top:12px">Each bar is the share of the best possible score for that quality. A dash means no answer. A quality needs two answers before it can be your weakest.</p></div>';
+  return h}
+function athLog(kind){
+  var a=athS(),def=ATHM[kind],sel=ATHPICK[kind]||def[0].k,md=def.filter(function(x){return x.k===sel})[0]||def[0];
+  var rows=a[kind].map(function(x,i){return{x:x,i:i}}).filter(function(r){return r.x.k===md.k})
+    .sort(function(p,q){return p.x.d<q.x.d?-1:p.x.d>q.x.d?1:(p.x.t||0)-(q.x.t||0)});
+  var h='<div class="card"><div class="athchips">'+def.map(function(x){return'<button class="chip2'+(x.k===md.k?" on":"")+'" data-act="athpick" data-kind="'+kind+'" data-k="'+x.k+'">'+x.n+"</button>"}).join("")+"</div>";
+  if(!rows.length){
+    h+='<p class="sm mut" style="margin-top:14px">Nothing logged for the '+md.n.toLowerCase()+' yet. Test it once, log the number, then test again in four to six weeks.</p>';
+  }else{
+    var vals=rows.map(function(r){return num(r.x.v)});
+    var best=kind==="sp"?Math.min.apply(null,vals):Math.max.apply(null,vals);
+    var lastV=vals[vals.length-1],firstV=vals[0],dl=lastV-firstV;
+    var good=kind==="sp"?dl<0:dl>0;
+    h+='<div class="row sp" style="align-items:flex-end;margin-top:14px"><div><b style="font-size:34px;letter-spacing:-.03em">'+athFmt(lastV)+'</b><span class="sm mut"> '+md.u+"</span><div class=\"sm mut\" style=\"margin-top:2px\">"+(kind==="sp"?"lower is faster":"higher is better")+'</div></div>'
+      +'<div class="sm mut" style="text-align:right;line-height:1.5">Best '+athFmt(best)+' '+md.u+'<br><span style="color:'+(dl?(good?"#22c55e":"#ef4444"):"var(--mut)")+'">'+(dl?((dl>0?"+":"")+athFmt(dl)+" "+md.u+" since the first"):"no change yet")+"</span></div></div>";
+    h+=athSpark(vals);
+    h+='<div class="sm mut" style="margin:2px 0 10px">'+rows.length+' entr'+(rows.length===1?"y":"ies")+' \u00b7 '+fd(rows[0].x.d)+" to "+fd(rows[rows.length-1].x.d)+"</div>";
+    h+=rows.slice(-4).reverse().map(function(r){return'<div class="li" style="min-height:52px;padding:10px 2px"><div class="tx"><b>'+athFmt(r.x.v)+" "+md.u+'</b><span>'+fd(r.x.d)+'</span></div><button class="x" data-act="athdel" data-kind="'+kind+'" data-i="'+r.i+'" aria-label="Delete entry">\u00d7</button></div>'}).join("");
+  }
+  h+='<button class="btn g w" style="margin-top:12px" data-act="athlog" data-kind="'+kind+'">+ Log '+md.n.toLowerCase()+"</button></div>";
+  return h}
+function athHomeCard(){
+  var a=athS(),last=a.tests[a.tests.length-1];
+  if(!last)return'<h3>Athletic profile</h3><div class="card"><p class="sm mut">A short self-test across five qualities: strength, power, speed, endurance, agility. It shows your weakest one and keeps each result so you can retest and compare.</p><button class="btn g s" style="margin-top:12px" data-act="goto" data-t="ath">Open the test</button></div>';
+  return'<h3>Athletic profile</h3><div class="card sc mn"><div class="row sp"><div><b style="font-size:28px">'+(last.ov==null?"\u2013":last.ov)+'</b><span class="sm mut"> / 100</span></div><span class="chip2" style="border:0;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)">'+esc(athTag(last.ov))+"</span></div>"
+    +"<p style=\"margin-top:12px\"><b>Weakest: "+esc(last.wk?ATHN[last.wk]:"not enough answers")+"</b></p>"
+    +'<p class="sm mut" style="margin-top:6px">Last test '+fd(last.d)+'</p><button class="btn g s" style="margin-top:14px" data-act="goto" data-t="ath">Open Athlete</button></div>'}
+function vAth(){return ATHW.on?vAthQ():vAthHome()}
+function vAthHome(){
+  var a=athS(),last=a.tests[a.tests.length-1],prev=a.tests[a.tests.length-2];
+  var h='<div class="pg"><div class="eb">Athlete</div><h1>Athletic profile</h1><p class="sm mut" style="margin-top:6px">Five qualities scored from your own answers, then a log for the two the plan does not train: power and speed.</p></div>';
+  if(!last){
+    h+='<div class="card"><div class="eb">No test yet</div><p style="margin-top:10px">Fifteen questions, about five minutes. You get a score out of 100 for strength, power, speed, endurance and agility, and the lowest one is called out with the cheapest fix. Answer honestly: it is a screen, not a lab test.</p><button class="btn w" style="margin-top:16px" data-act="athstart">Start the test</button></div>';
+  }else{
+    var dl=(last.ov!=null&&prev&&prev.ov!=null)?last.ov-prev.ov:null;
+    h+='<div class="card sc mn"><div class="eb">Last test \u00b7 '+fd(last.d)+'</div><div class="row sp" style="align-items:flex-end"><div class="bigk" style="margin:6px 0 0"><b>'+(last.ov==null?"\u2013":last.ov)+'</b><span>out of 100</span></div>'
+      +(dl!=null?'<div class="sm" style="text-align:right;padding-bottom:8px;color:'+(dl>0?"#22c55e":dl<0?"#ef4444":"var(--mut)")+'">'+(dl>0?"+":"")+dl+'<br>since last test</div>':"")+"</div>"
+      +'<p class="sm mut" style="margin-top:8px">'+esc(athTag(last.ov))+"</p></div>";
+    h+=athBars(last,prev);
+    if(last.wk)h+='<div class="card"><div class="eb ac">Your weakest: '+esc(ATHN[last.wk])+'</div><p class="sm" style="margin-top:10px">'+esc(ATHADV[last.wk])+"</p></div>";
+    h+='<button class="btn g w" data-act="athstart">Retest</button>';
+    if(a.tests.length>1){
+      h+='<h3>Earlier tests</h3><div class="card flat">';
+      h+=a.tests.slice().reverse().slice(1,6).map(function(t){return'<div class="li"><div class="tx"><b>'+(t.ov==null?"\u2013":t.ov)+' / 100</b><span>'+fd(t.d)+' \u00b7 weakest '+(t.wk?esc(ATHN[t.wk]):"n/a")+'</span></div><button class="x" data-act="athdeltest" data-t="'+t.t+'" aria-label="Delete test">\u00d7</button></div>'}).join("");
+      h+="</div>";
+    }
+  }
+  h+='<h3>Power</h3>'+athLog("pw");
+  h+='<h3>Speed</h3>'+athLog("sp");
+  h+='<p class="sm mut" style="margin:18px 0 4px">This is the app\u2019s own short version of an athlete screen, written for you. It is not the coach\u2019s published test and it is not a lab measurement: the numbers are a rough map of where you are strong and where you are behind. Test in the same conditions each time, warmed up, and not straight after a heavy leg day.</p>';
+  return h}
+function vAthQ(){
+  var i=ATHW.i,q=ATHQ[i],ans=ATHW.a[i],kg=num(S.fuel.kg);
+  var h='<div class="pg"><div class="eb">'+esc(ATHN[q.q])+' \u00b7 question '+(i+1)+" of "+ATHQ.length+'</div><h1 style="font-size:27px">Self-test</h1></div>';
+  h+='<div class="bar" style="margin:2px 0 18px"><i style="width:'+Math.round((i+1)/ATHQ.length*100)+'%"></i></div>';
+  h+='<p class="athq">'+esc(q.t)+'</p><p class="sm mut" style="margin-bottom:16px">'+esc(q.h)+(q.q==="strength"&&kg>0?" Your Fuel weight is "+kg+" kg, so 1.0\u00d7 is about "+kg+" kg.":"")+"</p>";
+  h+='<div>'+q.o.map(function(o,oi){return'<button class="atho'+(ans===oi?" on":"")+'" data-act="athans" data-i="'+i+'" data-v="'+oi+'">'+esc(o)+"</button>"}).join("")+"</div>";
+  h+='<button class="atho athno'+((Object.prototype.hasOwnProperty.call(ATHW.a,i)&&ans==null)?" on":"")+'" data-act="athans" data-i="'+i+'" data-v="-1">Not tested, or I cannot do this one</button>';
+  h+='<div class="row" style="margin-top:16px"><button class="btn g" style="flex:1" data-act="athback">Back</button><button class="btn" style="flex:1" data-act="athfin">See my score</button></div>';
+  h+='<p class="sm mut" style="margin-top:16px">Anything you leave as not tested is simply left out, and a quality needs two answers before it can be scored.</p>';
+  return h}
+function athLogSheet(kind){
+  var def=ATHM[kind],sel=ATHPICK[kind]||def[0].k,md=def.filter(function(x){return x.k===sel})[0]||def[0];
+  sheet('<div class="eb">Power &amp; speed</div><h2 style="font-size:25px;margin:4px 0 12px">Log a test</h2>'
+    +'<label>Test</label><select id="alk" data-kind="'+kind+'">'+def.map(function(x){return'<option value="'+x.k+'"'+(x.k===md.k?" selected":"")+">"+x.n+" ("+x.u+")</option>"}).join("")+"</select>"
+    +'<div class="g2"><div><label>Result ('+md.u+')</label><input id="alv" type="number" inputmode="decimal" step="0.01" min="0" placeholder="'+md.ph+'"></div><div><label>Date</label><input id="ald" type="date" value="'+today()+'" max="'+today()+'"></div></div>'
+    +'<div class="row" style="margin-top:18px"><button class="btn g" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:2" data-act="athsave">Save</button></div>')}
+function athDone(){
+  var answered=0;Object.keys(ATHW.a).forEach(function(k){if(ATHW.a[k]!=null)answered++});
+  if(answered<5){toast("Answer at least five questions first.");return}
+  var c=athCalc(ATHW.a),a=athS();
+  var rec={d:today(),t:Date.now(),a:{},q:{},ov:c.ov,wk:c.weak};
+  Object.keys(ATHW.a).forEach(function(k){rec.a[k]=ATHW.a[k]});
+  ATHK.forEach(function(k){rec.q[k]={n:c.q[k].n,sc:c.q[k].sc}});
+  a.tests.push(rec);a.tests.sort(function(x,y){return(x.t||0)-(y.t||0)});
+  ATHW={on:false,i:0,a:{}};save();
+  toast("Saved. Overall "+(c.ov==null?"\u2013":c.ov)+" out of 100.");
+  render()}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest("[data-act]"):null;if(!t)return;
+  var a=t.getAttribute("data-act"),i,v;
+  if(a==="athstart"){ATHW={on:true,i:0,a:{}};render();return}
+  if(a==="athans"){i=+t.getAttribute("data-i");v=+t.getAttribute("data-v");ATHW.a[i]=v<0?null:v;
+    if(i<ATHQ.length-1){ATHW.i=i+1;render(true)}else{athDone()}return}
+  if(a==="athback"){ATHW.i=Math.max(0,ATHW.i-1);render(true);return}
+  if(a==="athfin"){athDone();return}
+  if(a==="athpick"){ATHPICK[t.getAttribute("data-kind")]=t.getAttribute("data-k");render(true);return}
+  if(a==="athlog"){athLogSheet(t.getAttribute("data-kind"));return}
+  if(a==="athdel"){var kind=t.getAttribute("data-kind");i=+t.getAttribute("data-i");
+    if(!confirm("Delete this entry?"))return;var arr=athS()[kind];if(arr[i])arr.splice(i,1);save();render(true);return}
+  if(a==="athdeltest"){var ts=+t.getAttribute("data-t");
+    if(!confirm("Delete this test result?"))return;var ar=athS();ar.tests=ar.tests.filter(function(x){return(x.t||0)!==ts});save();render(true);return}
+  if(a==="athsave"){
+    var sEl=$("#alk");if(!sEl)return;
+    var kd=sEl.getAttribute("data-kind"),k=sEl.value,val=num($("#alv").value),d=$("#ald").value||today();
+    var md=ATHM[kd].filter(function(x){return x.k===k})[0];
+    if(!md){toast("Pick a test.");return}
+    if(!(val>0)){toast("Enter the result.");return}
+    if(val<md.lo||val>md.hi){toast("That looks off for the "+md.n.toLowerCase()+" ("+md.lo+" to "+md.hi+" "+md.u+").");return}
+    if(d>today()){toast("The date cannot be in the future.");return}
+    ATHPICK[kd]=k;athS()[kd].push({d:d,k:k,v:val,t:Date.now()});save();closeSheet();toast("Saved");render(true);return}
+});
+document.addEventListener("change",function(ev){
+  var t=ev.target;if(!t||t.id!=="alk")return;
+  var kd=t.getAttribute("data-kind");ATHPICK[kd]=t.value;athLogSheet(kd);
+});
+/* the first paint happens before this block loads, so draw Home once more with the card in place */
+if(typeof tab!=="undefined"&&tab==="home"&&typeof render==="function")render(true);
+
 </script>
 </body>
 </html>
