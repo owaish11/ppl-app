@@ -618,6 +618,7 @@ nav{border-top:1px solid #ffffff14;background:linear-gradient(180deg,#00000000,#
 .mm{width:100%;height:auto;display:block}.mm path,.mm ellipse,.mm rect{stroke:#ffffff22;stroke-width:1;cursor:pointer}.mm .hd{fill:#ffffff12;stroke:#ffffff22}
 .mml{display:flex;justify-content:space-around;font-size:12px;font-weight:750;color:var(--mut);margin-top:4px}
 .mbar{flex:1;height:8px;border-radius:9px;background:#ffffff12;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3347,#c0001a);border-radius:9px}
+.mbar{position:relative}.mbar u{position:absolute;top:0;bottom:0;width:2px;background:#ffffffb0;border-radius:2px}.mmlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--mut);margin-top:10px}.mmlg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .remb{border:1px solid color-mix(in srgb,var(--ac) 67%,transparent)}
 .gb{border:1.5px solid;border-radius:16px;padding:12px 14px;margin:12px 0;background:#ffffff08}.gb p{font-size:15px;line-height:1.45}.gt{font-size:12px;font-weight:850;letter-spacing:.1em;margin-bottom:4px}
 .gtab .gr{display:grid;grid-template-columns:78px 1fr 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:13.5px;line-height:1.35}.gtab .gr:last-child{border:0}.gtab .gr b{color:var(--mut);font-size:12px}.gtab .gh0{font-weight:850;font-size:13px}
@@ -1333,6 +1334,7 @@ function vHome(){
   h+=remBanner()+bkBanner();h+=rdHomeCard();
   h+='<h3>Last workout</h3><div class="card flat">'+(last?'<div class="li"><div class="tx" data-act="sess" data-d="'+last+'"><b>'+sessName(S.logs[last])+'</b><span>'+fd(last)+' \u00b7 '+nWork(S.logs[last])+' working sets \u00b7 '+Math.round(vol(S.logs[last]))+' kg'+(S.logs[last].status==="partial"?' \u00b7 partial':'')+'</span></div></div>':'<div class="li"><span class="mut sm">No completed workout yet.</span></div>')+'</div>';
   h+='<h3>This week</h3><div class="card"><div class="stats"><div><b>'+wl.length+'/'+pl+'</b><span>Workouts</span></div><div><b>'+wsN+'</b><span>Working sets</span></div><div><b>'+pr+'</b><span>PRs</span></div></div></div>';
+  h+=mmHomeCard();
   h+=vToday();
   h+='<p class="sm mut" style="text-align:center;margin:26px 0 4px">OWAISH v'+VER+'</p>';
   return h}
@@ -1591,7 +1593,7 @@ function vSet(){
 function migSheet(){var m=S.mig;if(!m)return;sheet('<h2 style="font-size:24px">'+(m.ok?"Your data was upgraded":"Data migration")+'</h2>'+(m.ok?'<div class="card" style="margin-top:14px"><div class="stats"><div><b>'+m.workouts+'</b><span>Workouts</span></div><div><b>'+m.sets+'</b><span>Sets</span></div><div><b>'+m.weights+'</b><span>Body weights</span></div></div></div><p class="mut">Your old data was copied to a backup first and the original was not changed.'+(m.runs||m.rec?' '+m.runs+' running and '+m.rec+' recovery entries are no longer used in this app, but they are kept in the backup.':'')+(m.skipped?' '+m.skipped+' invalid entries were skipped.':'')+'</p><button class="btn g w" style="margin-top:14px" data-act="olddl">Download old data (JSON)</button>':'<p class="mut" style="margin-top:10px">'+esc(m.msg)+'</p>')+'<button class="btn w" style="margin-top:12px" data-act="migok">OK</button>')}
 
 /* ---------- v3: Track (food, walk & run, weight, water) ---------- */
-var VER="3.22";
+var VER="3.23";
 /* name|kcal|protein|carbs|fat per 100 g|grams per piece|piece name. Typical home-style estimates. */
 var FDB=("Roti / Chapati (plain)|300|10|50|7|40|roti;Paratha (plain)|320|7|45|13|80|paratha;Rice, cooked (chawal)|130|2.7|28|0.3|150|katori;Brown rice, cooked|112|2.3|23.5|0.8|150|katori;Dal, cooked (toor / moong)|110|6.5|16|2|150|katori;Rajma curry|125|6.5|17|3|150|katori;Chana, boiled (chickpeas)|164|8.9|27|2.6|100|katori;Chole curry|150|7|20|5|150|katori;Sabzi, mixed veg (cooked)|80|2|9|4|120|katori;Aloo sabzi|100|2|15|4|120|katori;Bhindi sabzi|90|2|8|6|120|katori;Palak paneer|150|7|5|11|150|katori;Paneer|265|18|1.2|20|50|cube serving;Egg, boiled / whole|155|13|1.1|11|50|egg;Egg white|52|11|0.7|0.2|33|egg white;Omelette (egg, with oil)|190|12|1|15|60|egg omelette;Chicken breast, cooked|165|31|0|3.6|100|piece;Chicken curry|150|15|4|8|150|katori;Chicken with skin, cooked|215|26|0|12|100|piece;Fish, cooked (rohu etc.)|130|20|0|5|100|piece;Mutton curry|200|17|3|13|150|katori;Milk, full cream|67|3.4|4.8|3.9|250|glass;Milk, toned|58|3.1|4.7|3|250|glass;Curd / Dahi|60|3.1|4.7|3.3|100|katori;Lassi, sweet|90|3|14|2.5|250|glass;Chaas / Buttermilk|25|1.5|3|0.6|250|glass;Whey protein powder|400|80|8|6|30|scoop;Banana|89|1.1|23|0.3|120|banana;Apple|52|0.3|14|0.2|180|apple;Mango|60|0.8|15|0.4|200|mango;Orange|47|0.9|12|0.1|130|orange;Papaya|43|0.5|11|0.3|150|bowl;Watermelon|30|0.6|8|0.2|200|bowl;Dates (khajoor)|282|2.5|75|0.4|8|date;Peanuts|567|26|16|49|30|handful;Almonds (badam)|579|21|22|50|23|handful;Cashew (kaju)|553|18|30|44|30|handful;Peanut butter|590|25|20|50|16|tbsp;Oats, dry|389|17|66|7|40|bowl dry;Poha, cooked|130|2.5|25|2.5|150|plate;Upma, cooked|120|3|18|4|150|plate;Idli|130|4|27|0.4|40|idli;Dosa, plain|165|3.9|25|5.5|90|dosa;Sambar|50|2.5|7|1.5|150|katori;Bread, white|265|9|49|3.2|28|slice;Bread, brown|250|10|43|4|28|slice;Sattu (roasted gram flour)|406|20|65|7|30|glass mix;Soya chunks, dry|345|52|33|0.5|30|handful;Tofu|76|8|2|4.8|100|piece;Moong sprouts|30|3|6|0.2|100|bowl;Khichdi|105|4|18|2|200|plate;Biryani, chicken|165|8.5|21|5|250|plate;Samosa|308|5|32|17|60|samosa;Potato, boiled|87|1.9|20|0.1|100|potato;Sweet potato, boiled|86|1.6|20|0.1|130|piece;Salad (cucumber, tomato)|15|0.7|3|0.1|100|bowl;Chai with milk and sugar|47|1.5|7|1.5|150|cup;Sugar|400|0|100|0|5|tsp;Jaggery (gur)|383|0.4|98|0.1|10|piece;Honey|304|0.3|82|0|21|tbsp;Ghee|900|0|0|100|5|tsp;Cooking oil|884|0|0|100|5|tsp;Butter|717|0.9|0.1|81|10|tsp;Gulab jamun|300|5|45|12|40|piece;Ice cream|207|3.5|24|11|70|scoop").split(";").map(function(r){var a=r.split("|");return{n:a[0],k:+a[1],p:+a[2],c:+a[3],f:+a[4],u:+a[5],un:a[6]}});
 var TR={v:"act",fd:today(),sel:-1,cust:false};
@@ -1817,7 +1819,8 @@ document.addEventListener("click",function(ev){
   else if(a==="savepref"){var tr=[].slice.call(document.querySelectorAll('[data-g="train"]:checked')).map(function(x){return+x.value}),rs2=num($("#ss").value);if(rs2<15||rs2>600){toast("Rest must be 15-600 seconds.");return}S.set.train=tr;S.set.rest=Math.round(rs2);S.set.start=$("#sd").value||S.set.start;S.set.theme=$("#st").value;save();toast("Preferences saved");render(true)}
   else if(a==="exp"){S.set.bk=today();save();dl("owaish-backup-"+today()+".json",JSON.stringify(S,null,1),"application/json");render(true)}
   else if(a==="bk"){tab="set";render();setTimeout(function(){var e=document.getElementById("bkc");if(e)e.scrollIntoView({behavior:"smooth"})},60)}
-  else if(a==="mr"){HS.mr=+t.dataset.v;render(true)}
+  else if(a==="mr"){HS.mr=+t.dataset.v;render(true)}else if(a==="mm"){HS.mm=t.dataset.v;render(true)}
+  else if(a==="mmgo"){tab="hist";HS.view="map";HS.mm="vol";render()}
   else if(a==="remon"){var tv=($("#rt")||{}).value||"18:00";S.set.rem={on:true,t:tv};save();if("Notification" in window&&Notification.permission==="default"){try{Notification.requestPermission().then(function(){render(true);remCheck()})}catch(e){}}toast("Reminder on at "+tv);render(true);remCheck()}
   else if(a==="remoff"){S.set.rem={on:false,t:remCfg().t};save();toast("Reminder off");render(true)}
   else if(a==="remics"){var tv2=($("#rt")||{}).value;if(tv2&&tv2!==remCfg().t)S.set.rem=Object.assign(remCfg(),{t:tv2});save();dl("my-workout-reminders.ics",icsText(),"text/calendar")}
@@ -1878,17 +1881,84 @@ function mapScore(days){var sc={},from=addD(today(),-days+1);Object.keys(MN).for
   Object.keys(S.logs).forEach(function(d){if(d<from||d>today())return;var L=S.logs[d];logNames(L).forEach(function(n){var c=wsets(L.ex[n]).length;mus(n).forEach(function(k,j){if(sc[k]!=null)sc[k]+=c*(j===0?1:.5)})})});return sc}
 function mmShape(k,sc,mx,shape){var v=mx>0?sc[k]/mx:0,f=sc[k]>0?'rgba(255,40,60,'+(.22+.78*v).toFixed(2)+')':'rgba(255,255,255,.07)';
   return '<'+shape+' data-act="mus" data-m="'+k+'" style="fill:'+f+'"/>'}
-function bodySvg(sc,mx){var F=function(k,s){return mmShape(k,sc,mx,s)};
+function bodySvg(sc,mx,ff){var F=function(k,s){return ff?mmShapeF(k,ff(k),s):mmShape(k,sc,mx,s)};
   var front='<g class="fb"><circle cx="100" cy="22" r="15" class="hd"/>'+F("neck",'rect x="93" y="35" width="14" height="10" rx="4"')+F("traps",'ellipse cx="82" cy="49" rx="15" ry="6"')+F("traps",'ellipse cx="118" cy="49" rx="15" ry="6"')+F("shoulders",'ellipse cx="62" cy="60" rx="13" ry="13"')+F("shoulders",'ellipse cx="138" cy="60" rx="13" ry="13"')+F("chest",'ellipse cx="85" cy="72" rx="17" ry="13"')+F("chest",'ellipse cx="115" cy="72" rx="17" ry="13"')+F("abs",'rect x="84" y="88" width="32" height="46" rx="12"')+F("biceps",'ellipse cx="50" cy="90" rx="8" ry="19"')+F("biceps",'ellipse cx="150" cy="90" rx="8" ry="19"')+F("forearms",'ellipse cx="44" cy="130" rx="7" ry="20"')+F("forearms",'ellipse cx="156" cy="130" rx="7" ry="20"')+F("quads",'ellipse cx="84" cy="176" rx="16" ry="34"')+F("quads",'ellipse cx="116" cy="176" rx="16" ry="34"')+F("calves",'ellipse cx="82" cy="220" rx="9" ry="18"')+F("calves",'ellipse cx="118" cy="220" rx="9" ry="18"')+'</g>';
   var back='<g class="fb" transform="translate(200 0)"><circle cx="100" cy="22" r="15" class="hd"/>'+F("neck",'rect x="93" y="35" width="14" height="10" rx="4"')+F("traps",'ellipse cx="100" cy="54" rx="24" ry="11"')+F("shoulders",'ellipse cx="62" cy="60" rx="13" ry="13"')+F("shoulders",'ellipse cx="138" cy="60" rx="13" ry="13"')+F("midback",'rect x="89" y="68" width="22" height="26" rx="7"')+F("lats",'ellipse cx="76" cy="84" rx="12" ry="19"')+F("lats",'ellipse cx="124" cy="84" rx="12" ry="19"')+F("lowback",'rect x="87" y="98" width="26" height="20" rx="8"')+F("triceps",'ellipse cx="50" cy="90" rx="8" ry="19"')+F("triceps",'ellipse cx="150" cy="90" rx="8" ry="19"')+F("forearms",'ellipse cx="44" cy="130" rx="7" ry="20"')+F("forearms",'ellipse cx="156" cy="130" rx="7" ry="20"')+F("glutes",'ellipse cx="86" cy="134" rx="16" ry="14"')+F("glutes",'ellipse cx="114" cy="134" rx="16" ry="14"')+F("hams",'ellipse cx="84" cy="182" rx="15" ry="28"')+F("hams",'ellipse cx="116" cy="182" rx="15" ry="28"')+F("calves",'ellipse cx="82" cy="222" rx="9" ry="17"')+F("calves",'ellipse cx="118" cy="222" rx="9" ry="17"')+'</g>';
   return '<svg class="mm" viewBox="0 0 400 246" role="img" aria-label="Muscle map, front and back">'+front+back+'</svg><div class="mml"><span>Front</span><span>Back</span></div>'}
-function vMap(){var days=HS.mr||7,sc=mapScore(days),mx=0,ks=Object.keys(sc);ks.forEach(function(k){if(sc[k]>mx)mx=sc[k]});
-  var h='<div class="row" style="margin:14px 0 8px">'+[7,30].map(function(d){return '<button class="chip2" data-act="mr" data-v="'+d+'" style="cursor:pointer'+(days===d?';background:linear-gradient(160deg,#ff3347,#b30018);color:#fff;border-color:transparent':'')+'">Last '+d+' days</button>'}).join("")+'</div>';
-  h+='<div class="card">'+bodySvg(sc,mx)+'<p class="sm mut" style="margin-top:8px">Brighter red means more hard sets. Grey means nothing yet. Tap a muscle to learn about it.</p></div>';
-  var tr=ks.filter(function(k){return sc[k]>0}).sort(function(a,b){return sc[b]-sc[a]}),un=ks.filter(function(k){return sc[k]===0});
-  h+='<h3>Sets by muscle</h3><div class="card flat">'+(tr.length?tr.map(function(k){return '<div class="li" data-act="mus" data-m="'+k+'" style="cursor:pointer"><span style="flex:1">'+MN[k]+'</span><div class="mbar"><i style="width:'+Math.round(sc[k]/mx*100)+'%"></i></div><b style="width:42px;text-align:right">'+(Math.round(sc[k]*10)/10)+'</b></div>'}).join(""):'<div class="li"><span class="mut sm">No sets logged in this time yet.</span></div>')+'</div>';
-  if(tr.length&&un.length)h+='<h3>Not trained yet</h3><p class="mut">'+un.map(function(k){return MN[k]}).join(", ")+'.</p>';
-  return h+'<p class="sm mut" style="margin-top:10px">A main muscle counts 1 per set. A helper muscle counts half.</p>'}
+/* ---------- v3.23: muscle map modes - volume against your own plan, recovery, strength ---------- */
+function planTargets(){var o={};Object.keys(MN).forEach(function(k){o[k]=0});
+  DK.forEach(function(dk){plan(dk).forEach(function(it){var m=mus(it.n);m.forEach(function(q,j){if(o[q]!=null)o[q]+=it.sets*(j===0?1:.5)})})});return o}
+function mmShapeF(k,fill,shape){return '<'+shape+' data-act="mus" data-m="'+k+'" style="fill:'+fill+'"/>'}
+function mmStVol(v,t){if(!(t>0))return v>0?"ontrack":"zero";if(v<=0)return "zero";var r=v/t;return r<.6?"under":r<.85?"behind":r<=1.25?"ontrack":"ahead"}
+function mmFillVol(st){return st==="under"?"rgba(255,60,70,.9)":st==="behind"?"rgba(255,168,60,.85)":st==="ontrack"?"rgba(52,199,123,.88)":st==="ahead"?"rgba(96,140,255,.72)":"rgba(255,255,255,.07)"}
+function mmBar(v,t,col){var s=Math.max(t*1.4,.001),w=Math.min(100,v/s*100),m=Math.min(100,t/s*100);
+  return '<div class="mbar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
+var MMS={chest:"Chest",shoulders:"Shoulders",neck:"Neck",traps:"Traps",lats:"Lats",midback:"Mid back",lowback:"Lower back",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",abs:"Abs",quads:"Quads",hams:"Hamstrings",glutes:"Glutes",calves:"Calves",obliques:"Obliques"};
+function mmShort(k){return MMS[k]||String(MN[k]).split(" (")[0]}
+function lastTrained(){var o={};Object.keys(S.logs).forEach(function(d){var L=S.logs[d];
+  logNames(L).forEach(function(n){var c=wsets(L.ex[n]).length;if(!c)return;mus(n).forEach(function(k,j){
+    var cur=o[k];if(!cur||d>cur.d)o[k]={d:d,main:j===0};else if(d===cur.d&&j===0)cur.main=true})})});return o}
+function mmFillRec(days){if(days==null)return "rgba(255,255,255,.07)";if(days<=0)return "rgba(255,60,70,.9)";if(days===1)return "rgba(255,120,50,.85)";if(days===2)return "rgba(255,190,70,.8)";if(days<=5)return "rgba(52,199,123,.85)";if(days<=8)return "rgba(96,140,255,.6)";return "rgba(96,140,255,.38)"}
+function mmRecState(days){if(days==null)return ["fresh","Not trained yet"];if(days<=1)return ["recovering","Recovering"];if(days===2)return ["almost","Almost ready"];if(days<=5)return ["ready","Ready"];return ["due","Due for work"]}
+function mmStrength(){var o={},from=addD(today(),-20),pf=addD(today(),-41);
+  Object.keys(S.logs).forEach(function(d){var L=S.logs[d];logNames(L).forEach(function(n){var m=mus(n);if(!m.length)return;
+    var b=0;wsets(L.ex[n]).forEach(function(s){var v=e1(num(s.w),num(s.r));if(v>b)b=v});if(!b)return;
+    var k=m[0],rec=o[k]=o[k]||{ex:{},now:0},e=rec.ex[n]=rec.ex[n]||{now:0,was:0};
+    if(d>=from){if(b>e.now)e.now=b;if(b>rec.now)rec.now=b}else if(d>=pf){if(b>e.was)e.was=b}})});
+  var out={};Object.keys(o).forEach(function(k){var ps=[];
+    Object.keys(o[k].ex).forEach(function(n){var e=o[k].ex[n];if(e.now>0&&e.was>0)ps.push((e.now/e.was-1)*100)});
+    ps.sort(function(a,b){return a-b});
+    var pct=ps.length?Math.round(ps[Math.floor((ps.length-1)/2)]*10)/10:null;
+    out[k]={now:o[k].now,pct:pct,n:ps.length}});return out}
+function mmFillStr(pct,has){if(pct==null)return has?"rgba(255,255,255,.2)":"rgba(255,255,255,.07)";if(pct>1.5)return "rgba(52,199,123,.88)";if(pct<-1.5)return "rgba(255,60,70,.85)";return "rgba(255,190,70,.7)"}
+function todayCover(){var k=DK[new Date().getDay()],P=plan(k);if(!P.length)return "Today is a rest day.";
+  var s={};P.forEach(function(it){mus(it.n).forEach(function(q,j){s[q]=(s[q]||0)+it.sets*(j===0?1:.5)})});
+  var top=Object.keys(s).sort(function(a,b){return s[b]-s[a]}).slice(0,3).map(mmShort);
+  return "Today's "+NAME[k]+" adds "+top.join(", ")+"."}
+function mmHomeCard(){var sc=mapScore(7),tg=planTargets(),g=[];
+  Object.keys(MN).forEach(function(k){var t=tg[k];if(t>=3&&sc[k]<t*.7)g.push({k:k,d:t-sc[k],v:sc[k],t:t})});
+  g.sort(function(a,b){return b.d-a.d});
+  var line=g.length?g.slice(0,3).map(function(x){return mmShort(x.k)}).join(", ")+" behind this week":"Nothing behind this week";
+  return '<div class="card flat" style="margin-top:12px"><div class="li" data-act="mmgo" style="cursor:pointer"><div class="tx"><b>Muscle map</b><span>'+esc(line)+' \u00b7 tap to see</span></div><span class="mut">\u203a</span></div></div>'}
+function mmLegend(items){return '<div class="mmlg">'+items.map(function(x){return '<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>'}).join("")+'</div>'}
+function vMap(){
+  var mode=HS.mm||"vol";
+  var h='<div class="seg" style="margin-top:4px">'+[["vol","Volume"],["rec","Recovery"],["str","Strength"]].map(function(x){return '<button class="'+(mode===x[0]?"on":"")+'" data-act="mm" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+  var any=Object.keys(S.logs).some(function(d){return fin(S.logs[d])});
+  if(!any)return h+'<div class="card"><p><b>No workout logged yet.</b></p><p class="sm mut" style="margin-top:8px">Finish one session and this page fills in. It shows every muscle your plan trains, how much you have actually done against the plan, how long each one has rested, and whether it is getting stronger.</p></div>';
+  if(mode==="vol"){
+    var days=HS.mr||7,sc=mapScore(days),tg=planTargets();
+    h+='<div class="row" style="margin:12px 0 8px">'+[7,30].map(function(d){return '<button class="chip2" data-act="mr" data-v="'+d+'" style="cursor:pointer'+(days===d?';background:linear-gradient(160deg,#ff3347,#b30018);color:#fff;border-color:transparent':'')+'">Last '+d+' days</button>'}).join("")+'</div>';
+    var rows=Object.keys(MN).filter(function(k){return tg[k]>0||sc[k]>0}).map(function(k){var t=Math.round(tg[k]*days/7*10)/10;return{k:k,v:sc[k],t:t,st:mmStVol(sc[k],t)}});
+    rows.sort(function(a,b){return (b.t-b.v)-(a.t-a.v)});
+    var gaps=rows.filter(function(r){return r.t>=3&&(r.st==="under"||r.st==="behind")}).slice(0,3);
+    if(gaps.length)h+='<div class="card"><div class="eb ac">Behind your plan</div><p style="margin:8px 0 4px;font-size:20px"><b>'+gaps.map(function(g){return mmShort(g.k)}).join(", ")+'</b></p><p class="sm mut">'+gaps.map(function(g){return mmShort(g.k)+" "+r1(g.v)+" of "+r1(g.t)+" sets"}).join(" \u00b7 ")+'. '+esc(todayCover())+'</p></div>';
+    else h+='<div class="card"><div class="eb ac">On plan</div><p style="margin:8px 0 4px;font-size:20px"><b>Nothing is falling behind.</b></p><p class="sm mut">'+esc(todayCover())+'</p></div>';
+    var fill={};rows.forEach(function(r){fill[r.k]=mmFillVol(r.st)});
+    h+='<div class="card">'+bodySvg(sc,1,function(k){return fill[k]||"rgba(255,255,255,.07)"})+mmLegend([["Under",mmFillVol("under")],["Behind",mmFillVol("behind")],["On track",mmFillVol("ontrack")],["Ahead",mmFillVol("ahead")],["Nothing",mmFillVol("zero")]])+'<p class="sm mut" style="margin-top:10px">Colour is your own plan, not a general rule. The thin line on each bar is the sets your plan asks for in that many days. Tap a muscle to see its exercises.</p></div>';
+    h+='<h3>Sets against the plan</h3><div class="card flat">'+rows.map(function(r){return '<div class="li" data-act="mus" data-m="'+r.k+'" style="cursor:pointer"><span style="flex:1">'+mmShort(r.k)+'</span>'+mmBar(r.v,r.t,mmFillVol(r.st))+'<b style="width:58px;text-align:right;font-size:13.5px;color:'+(r.st==="under"?"#ff6b6b":r.st==="behind"?"#ffb15c":r.st==="ontrack"?"#5fd39a":"var(--ink)")+'">'+r1(r.v)+'/'+r1(r.t)+'</b></div>'}).join("")+'</div>';
+    h+='<p class="sm mut" style="margin-top:10px">A main muscle counts 1 per set, a helper muscle half. Warm-up sets do not count.</p>';
+    return h}
+  if(mode==="rec"){
+    var lt=lastTrained();
+    var rtg=planTargets();
+    var rr=Object.keys(MN).filter(function(k){return rtg[k]>0||lt[k]}).map(function(k){var x=lt[k],d=x?diffD(today(),x.d):null;return{k:k,days:d,main:x?x.main:false}});
+    rr.sort(function(a,b){var x=a.days==null?-1:a.days,y=b.days==null?-1:b.days;return y-x});
+    var rf={};rr.forEach(function(r){rf[r.k]=mmFillRec(r.days)});
+    var due=rr.filter(function(r){return r.days!=null&&r.days>=4}).slice(0,3);
+    h+='<div class="card"><div class="eb ac">Longest rest</div><p style="margin:8px 0 4px;font-size:20px"><b>'+(due.length?due.map(function(r){return mmShort(r.k)}).join(", "):"Nothing is overdue")+'</b></p><p class="sm mut">'+(due.length?due.map(function(r){return mmShort(r.k)+" "+r.days+" days"}).join(" \u00b7 ")+". "+esc(todayCover()):esc(todayCover()))+'</p></div>';
+    h+='<div class="card">'+bodySvg({},1,function(k){return rf[k]||mmFillRec(null)})+mmLegend([["Worked today",mmFillRec(0)],["1 day",mmFillRec(1)],["2 days",mmFillRec(2)],["3-5 days",mmFillRec(3)],["6+ days",mmFillRec(6)],["Never",mmFillRec(null)]])+'<p class="sm mut" style="margin-top:10px">Days since each muscle last got a working set. A big muscle usually needs 2 to 3 days before it is trained hard again.</p></div>';
+    h+='<h3>Last trained</h3><div class="card flat">'+rr.map(function(r){var st=mmRecState(r.days);return '<div class="li" data-act="mus" data-m="'+r.k+'" style="cursor:pointer"><span style="flex:1">'+mmShort(r.k)+'</span><span class="chip2" style="border:0;background:'+mmFillRec(r.days)+';color:'+(r.days==null?"var(--mut)":"#0b0b0d")+';font-size:11.5px">'+st[1]+'</span></div>'}).join("")+'</div>';
+    return h}
+  var stg=mmStrength(),sr=Object.keys(stg).map(function(k){return{k:k,now:stg[k].now,was:stg[k].was,pct:stg[k].pct}});
+  sr.sort(function(a,b){var x=a.pct==null?-999:a.pct,y=b.pct==null?-999:b.pct;return y-x});
+  if(!sr.length)return h+'<div class="card"><p><b>No strength data yet.</b></p><p class="sm mut" style="margin-top:8px">Log weight and reps for a few sessions. Then this shows, muscle by muscle, whether the best set is going up.</p></div>';
+  var sf={},cmp=0;sr.forEach(function(r){sf[r.k]=mmFillStr(r.pct,!!r.now);if(r.pct!=null)cmp++});
+  h+='<div class="card">'+bodySvg({},1,function(k){return sf[k]||mmFillStr(null)})+mmLegend([["Going up",mmFillStr(2,1)],["Flat",mmFillStr(0,1)],["Going down",mmFillStr(-2,1)],["Too new to compare",mmFillStr(null,1)],["No data",mmFillStr(null,0)]])+'<p class="sm mut" style="margin-top:10px">Best estimated one-rep max in the last 21 days against the 21 days before it. Estimate only, from sets of 1 to 10 reps.</p></div>';
+  if(!cmp)h+='<div class="card"><p><b>Nothing to compare yet.</b></p><p class="sm mut" style="margin-top:8px">This compares the last 3 weeks with the 3 weeks before them. Keep logging weight and reps and it fills in on its own.</p></div>';
+  h+='<h3>Strength by muscle</h3><div class="card flat">'+sr.map(function(r){var c=r.pct==null?"var(--mut)":r.pct>1.5?"#5fd39a":r.pct<-1.5?"#ff6b6b":"#ffb15c";
+    return '<div class="li" data-act="mus" data-m="'+r.k+'" style="cursor:pointer"><span style="flex:1">'+mmShort(r.k)+'<span class="sm mut" style="display:block">'+(r.now?'best about '+Math.round(r.now)+' kg':'no recent set')+(r.was?' \u00b7 was '+Math.round(r.was)+' kg':'')+'</span></span><b style="color:'+c+';font-size:14px">'+(r.pct==null?"new":(r.pct>0?"+":"")+r.pct+"%")+'</b></div>'}).join("")+'</div>';
+  return h}
 /* reminders */
 function remCfg(){return Object.assign({on:false,t:"18:00"},S.set.rem||{})}
 function remDue(){var c=remCfg();if(!c.on)return null;var d=new Date(),k=DK[d.getDay()];if(S.set.train.indexOf(d.getDay())<0||!plan(k).length)return null;
